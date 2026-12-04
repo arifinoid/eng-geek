@@ -5,7 +5,9 @@ import (
 	"time"
 )
 
-type Card struct {
+// State is the scheduling state of one card. It is pure data so the review
+// algorithm stays testable without a database.
+type State struct {
 	IntervalDays int
 	Ease         float64
 	Reps         int
@@ -13,7 +15,7 @@ type Card struct {
 }
 
 // Grade: 0 = forgot, 1 = hard, 2 = good, 3 = easy
-func Review(c Card, grade int, now time.Time) (Card, time.Time) {
+func Review(c State, grade int, now time.Time) (State, time.Time) {
 	if grade == 0 {
 		c.Lapses++
 		c.Reps = 0

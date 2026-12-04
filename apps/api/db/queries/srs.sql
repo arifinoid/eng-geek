@@ -23,3 +23,12 @@ SET due_at = @due_at,
     reps = @reps,
     lapses = @lapses
 WHERE profile_id = @profile_id AND vocab_id = @vocab_id;
+
+-- name: GetCard :one
+SELECT c.profile_id, c.vocab_id, c.due_at, c.interval_days, c.ease, c.reps, c.lapses, v.term, v.meaning, v.example
+FROM srs_cards c
+JOIN vocab_items v ON v.id = c.vocab_id
+WHERE c.profile_id = @profile_id AND c.vocab_id = @vocab_id;
+
+-- name: CountDueCards :one
+SELECT count(*)::int FROM srs_cards WHERE profile_id = @profile_id AND due_at <= now();

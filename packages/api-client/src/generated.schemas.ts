@@ -298,6 +298,58 @@ export interface CreateAssessmentResponse {
   level_completed: boolean;
 }
 
+export interface SrsCard {
+  vocab_id: number;
+  term: string;
+  meaning: string;
+  /** @nullable */
+  example: string | null;
+  due_at: string;
+  interval_days: number;
+  ease: number;
+  reps: number;
+  lapses: number;
+}
+
+export interface SrsReviewRequest {
+  profileId: number;
+  vocabId: number;
+  /**
+     * 0 = forgot, 1 = hard, 2 = good, 3 = easy.
+     * @minimum 0
+     * @maximum 3
+     */
+  grade: number;
+}
+
+/**
+ * The weakest skill, so the plan starts from the biggest gap.
+ */
+export type PlanFocusSkill = typeof PlanFocusSkill[keyof typeof PlanFocusSkill];
+
+
+export const PlanFocusSkill = {
+  listening: 'listening',
+  reading: 'reading',
+  writing: 'writing',
+  speaking: 'speaking',
+} as const;
+
+export interface Plan {
+  date: string;
+  /** The daily study budget in minutes. */
+  minutes_target: number;
+  streak_days: number;
+  week_minutes: number;
+  level: string;
+  /** The weakest skill, so the plan starts from the biggest gap. */
+  focus_skill: PlanFocusSkill;
+  /** How many cards are due in total; due_cards may hold fewer. */
+  due_count: number;
+  due_cards: SrsCard[];
+  activities: NextActivity[];
+}
+
 /**
  * Not found
  */

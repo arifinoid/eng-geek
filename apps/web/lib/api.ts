@@ -9,9 +9,11 @@ import {
 import {
   createAssessment,
   createAttempt,
+  createSrsReview,
   getActivity,
   getDashboard,
   getGate,
+  getPlan,
   listAssessments,
   listProfiles,
   listUnitActivities,
@@ -22,7 +24,9 @@ import {
   type CreateAssessmentResponse,
   type Dashboard,
   type Gate,
+  type Plan,
   type Profile,
+  type SrsCard,
   type Unit,
 } from "@eng-geek/api-client";
 
@@ -100,6 +104,39 @@ export function useActivity(activityId: number | undefined): UseQueryResult<Acti
       return response.data;
     },
     enabled: activityId !== undefined,
+  });
+}
+
+export function usePlan(profileId: number | undefined): UseQueryResult<Plan> {
+  return useQuery({
+    queryKey: ["plan", profileId],
+    queryFn: async () => {
+      const response = await getPlan(profileId as number);
+      if (response.status !== 200) reject(response.status);
+      return response.data;
+    },
+    enabled: profileId !== undefined,
+  });
+}
+
+/** Input for grading one vocab card review. */
+export type ReviewCardInput = {
+  profileId: number;
+  vocabId: number;
+  grade: number;
+};
+
+export function useReviewCard(): UseMutationResult<SrsCard, Error, ReviewCardInput> {
+  return useMutation({
+    mutationFn: async (input: ReviewCardInput) => {
+      const response = await createSrsReview({
+        profileId: input.profileId,
+        vocabId: input.vocabId,
+        grade: input.grade,
+      });
+      if (response.status !== 201) throw new Error(`request failed (${response.status})`);
+      return response.data;
+    },
   });
 }
 

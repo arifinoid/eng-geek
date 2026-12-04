@@ -35,10 +35,11 @@ apps/api/            Go module: github.com/arifinoid/eng-geek/apps/api
   internal/attempt/  attempt + rating update dalam satu transaksi
   internal/dashboard/ streak, waktu belajar, aktivitas berikutnya
   internal/gate/     aturan gate level (pure)
+  internal/plan/     rencana harian 30 menit (dashboard + antrean SRS)
   internal/progress/ evaluasi + apply gate (CompleteLevel + StartLevel)
   internal/content/  parser + validator konten YAML (pure)
   internal/rating/   Elo per skill (pure, no DB)
-  internal/srs/      SM-2 SRS (pure)
+  internal/srs/      SM-2 SRS (pure) + layanan kartu (due, review)
   internal/store/    output sqlc (generated, jangan edit)
   internal/config/   env config (PORT, DATABASE_URL, STATIC_DIR)
   content/a1/        konten A1 sebagai YAML
@@ -122,7 +123,8 @@ API Contract: `GET /api/v1/profiles?householdId=`, `GET /api/v1/profiles/{profil
 `GET /api/v1/profiles/{profileId}/dashboard?weeks=`, `GET /api/v1/units?profileId=`,
 `GET /api/v1/units/{unitId}/activities`, `GET /api/v1/activities/{activityId}`,
 `POST /api/v1/attempts`, `GET /api/v1/profiles/{profileId}/gate?level=`,
-`POST /api/v1/assessments`, `GET /api/v1/profiles/{profileId}/assessments?limit=`.
+`POST /api/v1/assessments`, `GET /api/v1/profiles/{profileId}/assessments?limit=`,
+`GET /api/v1/profiles/{profileId}/plan`, `POST /api/v1/srs-reviews`.
 Response memakai DTO di `internal/api` supaya tipe enum sqlc
 (mis. `NullTrack`) serialisasi sesuai kontrak (`null`/string). Mount `/api/v1/` di
 `cmd/server` tanpa method supaya routing method (GET/POST) diatur muxe API.

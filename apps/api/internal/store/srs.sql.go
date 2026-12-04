@@ -11,6 +11,17 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const countDueCards = `-- name: CountDueCards :one
+SELECT count(*)::int FROM srs_cards WHERE profile_id = $1 AND due_at <= now()
+`
+
+func (q *Queries) CountDueCards(ctx context.Context, profileID int64) (int32, error) {
+	row := q.db.QueryRow(ctx, countDueCards, profileID)
+	var column_1 int32
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const dueCards = `-- name: DueCards :many
 SELECT c.profile_id, c.vocab_id, c.due_at, c.interval_days, c.ease, c.reps, c.lapses, v.term, v.meaning, v.example
 FROM srs_cards c
@@ -67,6 +78,49 @@ func (q *Queries) DueCards(ctx context.Context, arg DueCardsParams) ([]DueCardsR
 		return nil, err
 	}
 	return items, nil
+}
+
+const getCard = `-- name: GetCard :one
+SELECT c.profile_id, c.vocab_id, c.due_at, c.interval_days, c.ease, c.reps, c.lapses, v.term, v.meaning, v.example
+FROM srs_cards c
+JOIN vocab_items v ON v.id = c.vocab_id
+WHERE c.profile_id = $1 AND c.vocab_id = $2
+`
+
+type GetCardParams struct {
+	ProfileID int64 `json:"profile_id"`
+	VocabID   int64 `json:"vocab_id"`
+}
+
+type GetCardRow struct {
+	ProfileID    int64              `json:"profile_id"`
+	VocabID      int64              `json:"vocab_id"`
+	DueAt        pgtype.Timestamptz `json:"due_at"`
+	IntervalDays int32              `json:"interval_days"`
+	Ease         float64            `json:"ease"`
+	Reps         int32              `json:"reps"`
+	Lapses       int32              `json:"lapses"`
+	Term         string             `json:"term"`
+	Meaning      string             `json:"meaning"`
+	Example      pgtype.Text        `json:"example"`
+}
+
+func (q *Queries) GetCard(ctx context.Context, arg GetCardParams) (GetCardRow, error) {
+	row := q.db.QueryRow(ctx, getCard, arg.ProfileID, arg.VocabID)
+	var i GetCardRow
+	err := row.Scan(
+		&i.ProfileID,
+		&i.VocabID,
+		&i.DueAt,
+		&i.IntervalDays,
+		&i.Ease,
+		&i.Reps,
+		&i.Lapses,
+		&i.Term,
+		&i.Meaning,
+		&i.Example,
+	)
+	return i, err
 }
 
 const reviewCard = `-- name: ReviewCard :exec

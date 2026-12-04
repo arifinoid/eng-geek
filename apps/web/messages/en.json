@@ -5,6 +5,7 @@
   },
   "nav": {
     "home": "Home",
+    "today": "Today",
     "practice": "Practice",
     "dashboard": "Progress",
     "level": "Level"
@@ -43,6 +44,31 @@
     "gateDetails": "Details & record a checkpoint",
     "gatePassed": "Every requirement for this level is met.",
     "gateRemaining": "{{count}} requirements unmet"
+  },
+  "today": {
+    "title": "Today's plan",
+    "loading": "Loading the plan…",
+    "loadFailed": "Could not load the daily plan.",
+    "minutesTarget": "Daily target",
+    "minutes": "min",
+    "streak": "Streak",
+    "days": "days",
+    "weekMinutes": "Minutes this week",
+    "focusSkill": "Skill to focus",
+    "review": "Vocab review",
+    "noDue": "No cards due. Do an activity to add vocabulary.",
+    "moreDue": "{{count}} more cards are due.",
+    "reviewProgress": "{{done}} / {{total}}",
+    "showMeaning": "Show meaning",
+    "forgot": "Forgot",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "reviewDone": "All cards reviewed. See you tomorrow!",
+    "reviewFailed": "Could not save the review.",
+    "activities": "Suggested activities",
+    "noActivities": "No activities left in this level.",
+    "open": "Open"
   },
   "practice": {
     "title": "Practice",

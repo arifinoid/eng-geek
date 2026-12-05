@@ -20,6 +20,12 @@ export function AppHeader() {
             {t("home")}
           </Link>
           <Link
+            href="/today"
+            className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
+          >
+            {t("today")}
+          </Link>
+          <Link
             href="/practice"
             className="text-zinc-600 transition-colors hover:text-foreground dark:text-zinc-400"
           >

@@ -60,7 +60,8 @@ func main() {
 	defer func() { _ = tx.Rollback(ctx) }()
 	q := store.New(tx)
 
-	if err := seedProfiles(ctx, q); err != nil {
+	householdID, err := seedProfiles(ctx, q)
+	if err != nil {
 		logger.Error("seed profiles", "err", err)
 		os.Exit(1)
 	}
@@ -73,6 +74,11 @@ func main() {
 		}
 		logger.Info("unit seeded", "title", seeded.title, "position", seeded.position,
 			"activities", seeded.activities, "vocab", seeded.vocab)
+	}
+
+	if err := seedCards(ctx, q, householdID, units); err != nil {
+		logger.Error("seed cards", "err", err)
+		os.Exit(1)
 	}
 
 	if err := tx.Commit(ctx); err != nil {
@@ -179,13 +185,13 @@ func seedUnit(ctx context.Context, q *store.Queries, unit content.Unit) (seededU
 	}, nil
 }
 
-func seedProfiles(ctx context.Context, q *store.Queries) error {
+func seedProfiles(ctx context.Context, q *store.Queries) (int64, error) {
 	household, err := q.GetHouseholdByName(ctx, "My Household")
 	if errors.Is(err, pgx.ErrNoRows) {
 		household, err = q.InsertHousehold(ctx, "My Household")
 	}
 	if err != nil {
-		return fmt.Errorf("household: %w", err)
+		return 0, fmt.Errorf("household: %w", err)
 	}
 
 	demo := []struct {
@@ -212,7 +218,34 @@ func seedProfiles(ctx context.Context, q *store.Queries) error {
 			})
 		}
 		if err != nil {
-			return fmt.Errorf("profile %s: %w", p.name, err)
+			return 0, fmt.Errorf("profile %s: %w", p.name, err)
+		}
+	}
+	return household.ID, nil
+}
+
+// seedCards queues the vocabulary of the seeded levels for every profile, so a
+// fresh profile starts with an A1 review queue. Cards are due immediately; the
+// first attempt re-seeds the profile's active level anyway.
+func seedCards(ctx context.Context, q *store.Queries, householdID int64, units []content.Unit) error {
+	levels := make(map[string]struct{})
+	for _, unit := range units {
+		levels[unit.Level] = struct{}{}
+	}
+
+	profiles, err := q.ListProfilesByHousehold(ctx, householdID)
+	if err != nil {
+		return fmt.Errorf("list profiles: %w", err)
+	}
+	for _, profile := range profiles {
+		for level := range levels {
+			if err := q.SeedCards(ctx, store.SeedCardsParams{
+				ProfileID: profile.ID,
+				LevelCode: level,
+				Track:     store.NullTrack{Track: profile.Track, Valid: true},
+			}); err != nil {
+				return fmt.Errorf("seed cards for %s: %w", profile.Name, err)
+			}
 		}
 	}
 	return nil

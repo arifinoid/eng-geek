@@ -82,6 +82,11 @@ Implementasi: `apps/api/internal/srs/srs.go` + `srs_test.go`. Grade: 0 forgot, 1
 Kartu dibuat oleh `SeedCards` saat attempt pertama di level/track tersebut, tidak saat
 registrasi profil. `apps/api/internal/dashboard` memakai aturan streak D-024.
 
+Rencana harian (`internal/plan`) memakai antrean ini: `GET /api/v1/profiles/{id}/plan`
+mengembalikan `due_count` (total kartu due) dan `due_cards` (maks 20, urut due
+terlama). Review lewat `POST /api/v1/srs-reviews` dengan `grade` 0..3; zona waktu
+untuk "hari ini" ambil dari profil. Lihat D-027.
+
 ## Difficulty activity
 
 ```

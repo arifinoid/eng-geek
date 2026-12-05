@@ -173,6 +173,21 @@ celah, karena penempatan bukan bukti kelulusan level. Aturan gate murni di
 `internal/assessment` menyusun atomicity. Alasan: menghilangkan state antara "assessment
 tersimpan" dan "level selesai", dan mencegah placement dipakai melompat level.
 
+## D-027: Rencana harian 30 menit + review SRS
+
+`internal/plan` menyusun rencana harian dari dashboard (streak, menit minggu ini,
+skill terlemah, aktivitas berikutnya) dan antrean SRS (`internal/srs`). Target 30
+menit/hari (`DefaultMinutesTarget`), fokus skill = rating terendah, maksimal 3
+aktivitas yang disarankan, dan `DueCount` dihitung terpisah supaya UI bisa
+melaporkan sisa antrean walau `due_cards` dibatasi 20. Endpoint
+`GET /api/v1/profiles/{id}/plan` dan `POST /api/v1/srs-reviews` (body `profileId`,
+`vocabId`, `grade`). Seeder ikut membuat kartu level A1 untuk tiap profil, jadi
+review langsung ada isi; kartu level baru tetap dibuat saat attempt pertama di
+level itu (D-023). Review hanya menjadwalkan ulang kartu, tidak mengubah rating
+skill (D-010). Halaman `/today` menampilkan ringkasan + review kartu (term -> arti
+-> grade) + aktivitas yang disarankan. Alasan: build order #2, tracker jadi
+kebiasaan harian; plan tidak menghitung ulang aturan dashboard, hanya menyusunnya.
+
 ## Open decisions
 
 - Gate A2->B1 dan seterusnya: sementara reuse pola 80% / 70% / next-level-min.

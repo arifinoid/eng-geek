@@ -17,7 +17,9 @@ import (
 	"github.com/arifinoid/eng-geek/apps/api/internal/attempt"
 	"github.com/arifinoid/eng-geek/apps/api/internal/dashboard"
 	"github.com/arifinoid/eng-geek/apps/api/internal/gate"
+	"github.com/arifinoid/eng-geek/apps/api/internal/plan"
 	"github.com/arifinoid/eng-geek/apps/api/internal/progress"
+	"github.com/arifinoid/eng-geek/apps/api/internal/srs"
 	"github.com/arifinoid/eng-geek/apps/api/internal/store"
 )
 
@@ -28,6 +30,8 @@ type Server struct {
 	dashboard   *dashboard.Service
 	assessments *assessment.Service
 	progress    *progress.Service
+	plans       *plan.Service
+	cards       *srs.Service
 	logger      *slog.Logger
 }
 
@@ -38,6 +42,8 @@ func NewServer(
 	dashboard *dashboard.Service,
 	assessments *assessment.Service,
 	progressSvc *progress.Service,
+	plans *plan.Service,
+	cards *srs.Service,
 	logger *slog.Logger,
 ) *Server {
 	return &Server{
@@ -46,6 +52,8 @@ func NewServer(
 		dashboard:   dashboard,
 		assessments: assessments,
 		progress:    progressSvc,
+		plans:       plans,
+		cards:       cards,
 		logger:      logger,
 	}
 }
@@ -63,6 +71,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/v1/assessments", s.createAssessment)
 	mux.HandleFunc("GET /api/v1/profiles/{profileId}/assessments", s.listAssessments)
 	mux.HandleFunc("GET /api/v1/profiles/{profileId}/gate", s.getGate)
+	mux.HandleFunc("GET /api/v1/profiles/{profileId}/plan", s.getPlan)
+	mux.HandleFunc("POST /api/v1/srs-reviews", s.createSrsReview)
 	return mux
 }
 
@@ -135,6 +145,63 @@ func (s *Server) getDashboard(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, newDashboardResponse(response))
+}
+
+func (s *Server) getPlan(w http.ResponseWriter, r *http.Request) {
+	id, ok := profileIDFrom(r)
+	if !ok {
+		writeError(w, http.StatusBadRequest, "invalid_profile_id", "profileId must be a positive integer")
+		return
+	}
+
+	response, err := s.plans.Get(r.Context(), id, time.Now())
+	switch {
+	case errors.Is(err, dashboard.ErrProfileNotFound):
+		writeError(w, http.StatusNotFound, "not_found", "profile not found")
+		return
+	case err != nil:
+		s.logger.Error("get plan", "err", err)
+		writeError(w, http.StatusInternalServerError, "internal", "could not load the daily plan")
+		return
+	}
+	writeJSON(w, http.StatusOK, newPlanResponse(response))
+}
+
+type createSrsReviewRequest struct {
+	ProfileID int64 `json:"profileId"`
+	VocabID   int64 `json:"vocabId"`
+	Grade     int   `json:"grade"`
+}
+
+func (s *Server) createSrsReview(w http.ResponseWriter, r *http.Request) {
+	var body createSrsReviewRequest
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&body); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_body", "request body must be valid JSON")
+		return
+	}
+	if body.ProfileID <= 0 {
+		writeError(w, http.StatusBadRequest, "invalid_profile_id", "profileId must be a positive integer")
+		return
+	}
+	if body.VocabID <= 0 {
+		writeError(w, http.StatusBadRequest, "invalid_vocab_id", "vocabId must be a positive integer")
+		return
+	}
+
+	card, err := s.cards.Review(r.Context(), body.ProfileID, body.VocabID, body.Grade, time.Now())
+	switch {
+	case errors.Is(err, srs.ErrInvalidGrade):
+		writeError(w, http.StatusBadRequest, "invalid_grade", "grade must be between 0 and 3")
+	case errors.Is(err, srs.ErrCardNotFound):
+		writeError(w, http.StatusNotFound, "card_not_found", "card not found")
+	case err != nil:
+		s.logger.Error("review card", "err", err)
+		writeError(w, http.StatusInternalServerError, "internal", "could not record the review")
+	default:
+		writeJSON(w, http.StatusCreated, newSrsCardResponse(card))
+	}
 }
 
 func (s *Server) listUnits(w http.ResponseWriter, r *http.Request) {
@@ -714,6 +781,80 @@ func newDashboardResponse(response dashboard.Response) dashboardResponse {
 		Skills:         skills,
 		WeeklyMinutes:  weekly,
 		NextActivities: next,
+	}
+}
+
+// planResponse is the daily plan: the study budget, the review queue, and the
+// suggested activities.
+type planResponse struct {
+	Date          string                 `json:"date"`
+	MinutesTarget int                    `json:"minutes_target"`
+	StreakDays    int                    `json:"streak_days"`
+	WeekMinutes   int32                  `json:"week_minutes"`
+	Level         string                 `json:"level"`
+	FocusSkill    string                 `json:"focus_skill"`
+	DueCount      int                    `json:"due_count"`
+	DueCards      []srsCardResponse      `json:"due_cards"`
+	Activities    []nextActivityResponse `json:"activities"`
+}
+
+// srsCardResponse is the JSON shape of one vocab card.
+type srsCardResponse struct {
+	VocabID      int64   `json:"vocab_id"`
+	Term         string  `json:"term"`
+	Meaning      string  `json:"meaning"`
+	Example      *string `json:"example"`
+	DueAt        string  `json:"due_at"`
+	IntervalDays int     `json:"interval_days"`
+	Ease         float64 `json:"ease"`
+	Reps         int     `json:"reps"`
+	Lapses       int     `json:"lapses"`
+}
+
+func newSrsCardResponse(card srs.Card) srsCardResponse {
+	return srsCardResponse{
+		VocabID:      card.VocabID,
+		Term:         card.Term,
+		Meaning:      card.Meaning,
+		Example:      card.Example,
+		DueAt:        card.DueAt.Format(time.RFC3339),
+		IntervalDays: card.IntervalDays,
+		Ease:         card.Ease,
+		Reps:         card.Reps,
+		Lapses:       card.Lapses,
+	}
+}
+
+func newPlanResponse(response plan.Response) planResponse {
+	cards := make([]srsCardResponse, 0, len(response.DueCards))
+	for _, card := range response.DueCards {
+		cards = append(cards, newSrsCardResponse(card))
+	}
+
+	activities := make([]nextActivityResponse, 0, len(response.Activities))
+	for _, activity := range response.Activities {
+		activities = append(activities, nextActivityResponse{
+			ID:           activity.ID,
+			UnitID:       activity.UnitID,
+			UnitPosition: activity.UnitPosition,
+			UnitTitle:    activity.UnitTitle,
+			Type:         activity.Type,
+			Skill:        activity.Skill,
+			Difficulty:   activity.Difficulty,
+			Position:     activity.Position,
+		})
+	}
+
+	return planResponse{
+		Date:          response.Date,
+		MinutesTarget: response.MinutesTarget,
+		StreakDays:    response.StreakDays,
+		WeekMinutes:   response.WeekMinutes,
+		Level:         response.Level,
+		FocusSkill:    response.FocusSkill,
+		DueCount:      response.DueCount,
+		DueCards:      cards,
+		Activities:    activities,
 	}
 }
 

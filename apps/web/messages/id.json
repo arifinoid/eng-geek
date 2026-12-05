@@ -5,6 +5,7 @@
   },
   "nav": {
     "home": "Beranda",
+    "today": "Hari ini",
     "practice": "Latihan",
     "dashboard": "Progres",
     "level": "Level"
@@ -43,6 +44,31 @@
     "gateDetails": "Detail & catat checkpoint",
     "gatePassed": "Semua syarat level ini terpenuhi.",
     "gateRemaining": "{{count}} syarat belum terpenuhi"
+  },
+  "today": {
+    "title": "Rencana hari ini",
+    "loading": "Memuat rencana…",
+    "loadFailed": "Gagal memuat rencana harian.",
+    "minutesTarget": "Target harian",
+    "minutes": "menit",
+    "streak": "Streak",
+    "days": "hari",
+    "weekMinutes": "Menit minggu ini",
+    "focusSkill": "Fokus keterampilan",
+    "review": "Review kosakata",
+    "noDue": "Tidak ada kartu yang jatuh tempo. Kerjakan aktivitas untuk menambah kosakata.",
+    "moreDue": "{{count}} kartu lain juga jatuh tempo.",
+    "reviewProgress": "{{done}} / {{total}}",
+    "showMeaning": "Tampilkan arti",
+    "forgot": "Lupa",
+    "hard": "Sulit",
+    "good": "Baik",
+    "easy": "Mudah",
+    "reviewDone": "Semua kartu sudah direview. Sampai jumpa besok!",
+    "reviewFailed": "Gagal menyimpan review.",
+    "activities": "Aktivitas yang disarankan",
+    "noActivities": "Tidak ada aktivitas tersisa di level ini.",
+    "open": "Buka"
   },
   "practice": {
     "title": "Latihan",

@@ -40,7 +40,10 @@ import type {
   ListProfilesParams,
   ListUnitsParams,
   NotFoundResponse,
+  Plan,
   Profile,
+  SrsCard,
+  SrsReviewRequest,
   Unit
 } from './generated.schemas';
 
@@ -1015,6 +1018,146 @@ export function useGetGate<TData = Awaited<ReturnType<typeof getGate>>, TError =
 
 
 
+export type getPlanResponse200 = {
+  data: Plan
+  status: 200
+}
+
+export type getPlanResponse404 = {
+  data: NotFoundResponse
+  status: 404
+}
+
+export type getPlanResponseSuccess = (getPlanResponse200) & {
+  headers: Headers;
+};
+export type getPlanResponseError = (getPlanResponse404) & {
+  headers: Headers;
+};
+
+export type getPlanResponse = (getPlanResponseSuccess | getPlanResponseError)
+
+export const getGetPlanUrl = (profileId: number,) => {
+
+
+
+
+  return `/api/v1/profiles/${profileId}/plan`
+}
+
+/**
+ * The 30-minute daily plan: streak and study time, the weakest skill to focus on, the vocab cards due for review, and the activities worth doing next.
+ * @summary Daily study plan for a profile
+ */
+export const getPlan = async (profileId: number, options?: RequestInit): Promise<getPlanResponse> => {
+
+  const res = await fetch(getGetPlanUrl(profileId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getPlanResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getPlanResponse
+}
+
+
+
+
+
+export const getGetPlanQueryKey = (profileId: number,) => {
+    return [
+    `/api/v1/profiles/${profileId}/plan`
+    ] as const;
+    }
+
+
+export const getGetPlanQueryOptions = <TData = Awaited<ReturnType<typeof getPlan>>, TError = NotFoundResponse>(profileId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPlan>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPlanQueryKey(profileId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPlan>>> = ({ signal }) => getPlan(profileId, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: profileId !== null && profileId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPlan>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPlanQueryResult = NonNullable<Awaited<ReturnType<typeof getPlan>>>
+export type GetPlanQueryError = NotFoundResponse
+
+
+/**
+ * The 30-minute daily plan: streak and study time, the weakest skill to focus on, the vocab cards due for review, and the activities worth doing next.
+ * @summary Daily study plan for a profile
+ */
+export function useGetPlan<TData = Awaited<ReturnType<typeof getPlan>>, TError = NotFoundResponse>(
+ profileId: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPlan>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPlan>>,
+          TError,
+          Awaited<ReturnType<typeof getPlan>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The 30-minute daily plan: streak and study time, the weakest skill to focus on, the vocab cards due for review, and the activities worth doing next.
+ * @summary Daily study plan for a profile
+ */
+export function useGetPlan<TData = Awaited<ReturnType<typeof getPlan>>, TError = NotFoundResponse>(
+ profileId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPlan>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPlan>>,
+          TError,
+          Awaited<ReturnType<typeof getPlan>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The 30-minute daily plan: streak and study time, the weakest skill to focus on, the vocab cards due for review, and the activities worth doing next.
+ * @summary Daily study plan for a profile
+ */
+export function useGetPlan<TData = Awaited<ReturnType<typeof getPlan>>, TError = NotFoundResponse>(
+ profileId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPlan>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * The 30-minute daily plan: streak and study time, the weakest skill to focus on, the vocab cards due for review, and the activities worth doing next.
+ * @summary Daily study plan for a profile
+ */
+export function useGetPlan<TData = Awaited<ReturnType<typeof getPlan>>, TError = NotFoundResponse>(
+ profileId: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPlan>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPlanQueryOptions(profileId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export type listAssessmentsResponse200 = {
   data: Assessment[]
   status: 200
@@ -1369,5 +1512,112 @@ export const useCreateAttempt = <TError = BadRequestResponse | NotFoundResponse,
         TContext
       > => {
       return useMutation(getCreateAttemptMutationOptions(options), queryClient);
+    }
+
+export type createSrsReviewResponse201 = {
+  data: SrsCard
+  status: 201
+}
+
+export type createSrsReviewResponse400 = {
+  data: BadRequestResponse
+  status: 400
+}
+
+export type createSrsReviewResponse404 = {
+  data: NotFoundResponse
+  status: 404
+}
+
+export type createSrsReviewResponseSuccess = (createSrsReviewResponse201) & {
+  headers: Headers;
+};
+export type createSrsReviewResponseError = (createSrsReviewResponse400 | createSrsReviewResponse404) & {
+  headers: Headers;
+};
+
+export type createSrsReviewResponse = (createSrsReviewResponseSuccess | createSrsReviewResponseError)
+
+export const getCreateSrsReviewUrl = () => {
+
+
+
+
+  return `/api/v1/srs-reviews`
+}
+
+/**
+ * Applies the SRS schedule to one of the profile's cards. A review only reschedules the card; it never changes a skill rating.
+ * @summary Grade a vocab card review
+ */
+export const createSrsReview = async (srsReviewRequest: SrsReviewRequest, options?: RequestInit): Promise<createSrsReviewResponse> => {
+
+  const res = await fetch(getCreateSrsReviewUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(srsReviewRequest)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createSrsReviewResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createSrsReviewResponse
+}
+
+
+
+
+
+export const getCreateSrsReviewMutationKey = () => ['createSrsReview'] as const;
+
+export const getCreateSrsReviewMutationOptions = <TError = BadRequestResponse | NotFoundResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSrsReview>>, TError,CreateSrsReviewMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createSrsReview>>, TError,CreateSrsReviewMutationVariables, TContext> => {
+
+const mutationKey = getCreateSrsReviewMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSrsReview>>, CreateSrsReviewMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createSrsReview(data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateSrsReviewMutationResult = NonNullable<Awaited<ReturnType<typeof createSrsReview>>>
+    export type CreateSrsReviewMutationBody = SrsReviewRequest
+    export type CreateSrsReviewMutationError = BadRequestResponse | NotFoundResponse
+    export type CreateSrsReviewMutationVariables = {data: SrsReviewRequest}
+
+    /**
+ * Applies the SRS schedule to one of the profile's cards. A review only reschedules the card; it never changes a skill rating.
+ * @summary Grade a vocab card review
+ */
+export const useCreateSrsReview = <TError = BadRequestResponse | NotFoundResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSrsReview>>, TError,CreateSrsReviewMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createSrsReview>>,
+        TError,
+        CreateSrsReviewMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateSrsReviewMutationOptions(options), queryClient);
     }
 

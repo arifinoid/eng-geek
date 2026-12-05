@@ -11,6 +11,7 @@ tags:
   - name: attempts
   - name: assessments
   - name: progress
+  - name: srs
 paths:
   /profiles:
     get:
@@ -179,6 +180,31 @@ paths:
                 $ref: "#/components/schemas/Gate"
         "404":
           $ref: "#/components/responses/NotFound"
+  /profiles/{profileId}/plan:
+    get:
+      operationId: getPlan
+      tags: [profiles]
+      summary: Daily study plan for a profile
+      description: >
+        The 30-minute daily plan: streak and study time, the weakest skill to
+        focus on, the vocab cards due for review, and the activities worth doing
+        next.
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: The daily plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Plan"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /profiles/{profileId}/assessments:
     get:
       operationId: listAssessments
@@ -257,6 +283,31 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Attempt"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /srs-reviews:
+    post:
+      operationId: createSrsReview
+      tags: [srs]
+      summary: Grade a vocab card review
+      description: >
+        Applies the SRS schedule to one of the profile's cards. A review only
+        reschedules the card; it never changes a skill rating.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SrsReviewRequest"
+      responses:
+        "201":
+          description: The card with its updated schedule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SrsCard"
         "400":
           $ref: "#/components/responses/BadRequest"
         "404":
@@ -619,3 +670,93 @@ components:
           type: boolean
           description: Whether recording this checkpoint completed the level.
       required: [assessment, gate, level_completed]
+    SrsCard:
+      type: object
+      properties:
+        vocab_id:
+          type: integer
+          format: int64
+        term:
+          type: string
+        meaning:
+          type: string
+        example:
+          type: string
+          nullable: true
+        due_at:
+          type: string
+          format: date-time
+        interval_days:
+          type: integer
+        ease:
+          type: number
+        reps:
+          type: integer
+        lapses:
+          type: integer
+      required:
+        - vocab_id
+        - term
+        - meaning
+        - example
+        - due_at
+        - interval_days
+        - ease
+        - reps
+        - lapses
+    SrsReviewRequest:
+      type: object
+      properties:
+        profileId:
+          type: integer
+          format: int64
+        vocabId:
+          type: integer
+          format: int64
+        grade:
+          type: integer
+          minimum: 0
+          maximum: 3
+          description: 0 = forgot, 1 = hard, 2 = good, 3 = easy.
+      required: [profileId, vocabId, grade]
+    Plan:
+      type: object
+      properties:
+        date:
+          type: string
+          example: "2026-12-04"
+        minutes_target:
+          type: integer
+          description: The daily study budget in minutes.
+        streak_days:
+          type: integer
+        week_minutes:
+          type: integer
+        level:
+          type: string
+          example: A1
+        focus_skill:
+          type: string
+          enum: [listening, reading, writing, speaking]
+          description: The weakest skill, so the plan starts from the biggest gap.
+        due_count:
+          type: integer
+          description: How many cards are due in total; due_cards may hold fewer.
+        due_cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/SrsCard"
+        activities:
+          type: array
+          items:
+            $ref: "#/components/schemas/NextActivity"
+      required:
+        - date
+        - minutes_target
+        - streak_days
+        - week_minutes
+        - level
+        - focus_skill
+        - due_count
+        - due_cards
+        - activities

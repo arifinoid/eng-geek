@@ -17,10 +17,12 @@ import (
 	"github.com/arifinoid/eng-geek/apps/api/internal/attempt"
 	"github.com/arifinoid/eng-geek/apps/api/internal/config"
 	"github.com/arifinoid/eng-geek/apps/api/internal/dashboard"
+	"github.com/arifinoid/eng-geek/apps/api/internal/feedback"
 	"github.com/arifinoid/eng-geek/apps/api/internal/plan"
 	"github.com/arifinoid/eng-geek/apps/api/internal/progress"
 	"github.com/arifinoid/eng-geek/apps/api/internal/srs"
 	"github.com/arifinoid/eng-geek/apps/api/internal/store"
+	"github.com/arifinoid/eng-geek/apps/api/internal/writing"
 )
 
 func main() {
@@ -47,14 +49,18 @@ func main() {
 	queries := store.New(pool)
 	progressSvc := progress.NewService(pool, queries)
 	dashboardSvc := dashboard.NewService(queries)
+	attemptSvc := attempt.NewService(pool, queries)
+	feedbackProvider := feedback.NewAnthropic(cfg.AnthropicAPIKey, cfg.AnthropicModel)
+	writingSvc := writing.NewService(queries, feedbackProvider, attemptSvc)
 	apiServer := api.NewServer(
 		queries,
-		attempt.NewService(pool, queries),
+		attemptSvc,
 		dashboardSvc,
 		assessment.NewService(pool, queries, progressSvc),
 		progressSvc,
 		plan.NewService(dashboardSvc, srs.NewService(queries)),
 		srs.NewService(queries),
+		writingSvc,
 		logger,
 	)
 

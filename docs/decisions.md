@@ -201,6 +201,21 @@ direktori ini di-gitignore dan dibangkitkan sebelum `build:web` (deploy menyusun
 static export dari working tree). Alasan: row konten lama tetap mendapat audio
 tanpa migration, dan audio tidak pernah stale terhadap teks.
 
+## D-029: Writing feedback sync via Anthropic, attempt tetap satu transaksi
+
+`POST /api/v1/writing-submissions` (profileId, activityId, text, durationSec) memvalidasi
+profil + activity (harus `writing`), memeriksa `min_words`, lalu menilai jawaban dengan
+Anthropic (`claude-haiku-5-5` default, env `ANTHROPIC_API_KEY` + `ANTHROPIC_MODEL`).
+Provider mengembalikan JSON `{score 0..1, criteria[], summary}`; `feedback.ParseResult`
+memvalidasi rentang skor. Hasil disimpan di `attempts.feedback` dan skor dipakai
+`attempt.Record` — attempt + rating tetap satu transaksi (D-023). Grading dipanggil
+sebelum transaksi, jadi kegagalan AI tidak pernah membuat attempt palsu; profil dicek
+dulu supaya tidak memakai quota untuk profil tidak dikenal. Tanpa `ANTHROPIC_API_KEY`,
+endpoint 503 `feedback_unavailable`. Anthropic dipanggil lewat REST (sama seperti TTS
+OpenAI), bukan SDK. River (D-011) ditunda: writing sync dulu, River untuk speaking/
+transkripsi dan kalau writing perlu async. Alasan: build order #3, feedback langsung
+terasa di web; transaksi attempt tidak dipecah.
+
 ## Open decisions
 
 - Gate A2->B1 dan seterusnya: sementara reuse pola 80% / 70% / next-level-min.

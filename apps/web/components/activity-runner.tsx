@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Activity, Attempt } from "@eng-geek/api-client";
-import { useActivity, useRecordAttempt } from "@/lib/api";
+import { useActivity, useRecordAttempt, useSubmitWriting } from "@/lib/api";
 import { useSelectedProfileId } from "@/lib/use-selected-profile";
 import {
   isMultipleChoiceContent,
@@ -14,6 +14,7 @@ import {
   scoreQuestions,
   type MultipleChoiceContent,
 } from "@/lib/quiz";
+import { countWords, parseWritingFeedback } from "@/lib/writing";
 import { ProfilePrompt } from "./profile-prompt";
 
 function parseId(value: string | null): number | undefined {
@@ -73,7 +74,7 @@ export function ActivityRunner() {
       </header>
 
       {item.type === "writing" ? (
-        <WritingActivity activity={item} />
+        <WritingActivity activity={item} profileId={profileId} />
       ) : item.type === "speaking" ? (
         <SpeakingActivity activity={item} />
       ) : (
@@ -231,12 +232,87 @@ function MultipleChoiceActivity({
   );
 }
 
-function WritingActivity({ activity }: { activity: Activity }) {
+function WritingActivity({
+  activity,
+  profileId,
+}: {
+  activity: Activity;
+  profileId: number;
+}) {
   const t = useTranslations("activity");
+  const queryClient = useQueryClient();
+  const submitWriting = useSubmitWriting();
+  const startedAt = useRef(0);
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<Attempt | null>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
   const prompt = stringField(activity.content, "prompt");
   const minWords = numberField(activity.content, "min_words");
   const rubric = stringList(activity.content, "rubric");
   const modelAnswer = stringField(activity.content, "model_answer");
+
+  const words = countWords(answer);
+  const feedback = result ? parseWritingFeedback(result.feedback) : null;
+  const tooShort = minWords !== null && words < minWords;
+
+  function submit() {
+    const durationSec = Math.max(0, Math.round((Date.now() - startedAt.current) / 1000));
+    submitWriting.mutate(
+      { profileId, activityId: activity.id, text: answer, durationSec },
+      {
+        onSuccess: (attempt) => {
+          setResult(attempt);
+          void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+        },
+      },
+    );
+  }
+
+  if (result !== null && feedback !== null) {
+    return (
+      <div className="flex flex-col gap-4">
+        <h3 className="text-lg font-medium">{t("writingFeedbackTitle")}</h3>
+        <p>
+          {t("writingScore")}: {scorePercent(feedback.score)}%
+        </p>
+        {feedback.summary ? (
+          <p className="whitespace-pre-wrap">{feedback.summary}</p>
+        ) : null}
+        {feedback.criteria.length > 0 ? (
+          <div className="flex flex-col gap-2">
+            <h4 className="text-sm font-medium">{t("writingCriteria")}</h4>
+            <ul className="flex flex-col gap-2">
+              {feedback.criteria.map((criterion) => (
+                <li key={criterion.name} className="flex flex-col gap-0.5">
+                  <span className="text-sm font-medium">
+                    {criterion.name}: {scorePercent(criterion.score)}%
+                  </span>
+                  {criterion.comment ? (
+                    <span className="text-sm text-zinc-500">{criterion.comment}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {modelAnswer ? (
+          <p className="text-sm text-zinc-500">
+            {t("modelAnswer")}: {modelAnswer}
+          </p>
+        ) : null}
+        <Link
+          href={`/practice/units?id=${activity.unit_id}`}
+          className="text-sm text-zinc-500 transition-colors hover:text-foreground"
+        >
+          {t("backToUnit")}
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -256,13 +332,28 @@ function WritingActivity({ activity }: { activity: Activity }) {
       ) : null}
       <textarea
         rows={8}
+        value={answer}
+        onChange={(event) => setAnswer(event.target.value)}
         className="w-full rounded-xl border border-zinc-200 p-3 dark:border-zinc-800"
       />
-      {modelAnswer ? (
+      {minWords !== null ? (
         <p className="text-sm text-zinc-500">
-          {t("modelAnswer")}: {modelAnswer}
+          {t("writingWordCount", { count: words, min: minWords })}
         </p>
       ) : null}
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={submit}
+          disabled={tooShort || answer.trim() === "" || submitWriting.isPending}
+          className="rounded-full bg-foreground px-5 py-2 text-sm text-background transition-colors hover:bg-[#383838] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-[#ccc]"
+        >
+          {submitWriting.isPending ? t("writingSubmitting") : t("writingSubmit")}
+        </button>
+        {submitWriting.isError ? (
+          <span className="text-sm text-red-600">{t("writingFailed")}</span>
+        ) : null}
+      </div>
       <p className="text-sm text-zinc-500">{t("writingNote")}</p>
     </div>
   );

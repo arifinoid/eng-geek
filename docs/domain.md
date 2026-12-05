@@ -117,6 +117,13 @@ Checkpoint A1: semua item di difficulty **1020**, sedikit di atas garis A2.
   `attempts.feedback` agar bisa diaudit.
 - Activity "vocab quiz" dihitung sebagai **reading**.
 
+## Writing feedback (AI)
+
+`POST /api/v1/writing-submissions` memvalidasi profil + activity `writing` + `min_words`,
+memanggil provider Anthropic (rubrik IELTS, skor 0..1 + kriteria + summary), lalu
+`attempt.Record` dengan skor AI dan `feedback` JSON. Attempt + rating tetap satu
+transaksi; kegagalan provider tidak membuat attempt. Lihat D-029.
+
 ## Mistakes
 
 `mistakes` mencatat `category` + `example`; `count` bertambah kalau berulang. Dipakai

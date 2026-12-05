@@ -16,12 +16,14 @@ import (
 	"github.com/arifinoid/eng-geek/apps/api/internal/assessment"
 	"github.com/arifinoid/eng-geek/apps/api/internal/attempt"
 	"github.com/arifinoid/eng-geek/apps/api/internal/dashboard"
+	"github.com/arifinoid/eng-geek/apps/api/internal/feedback"
 	"github.com/arifinoid/eng-geek/apps/api/internal/gate"
 	"github.com/arifinoid/eng-geek/apps/api/internal/plan"
 	"github.com/arifinoid/eng-geek/apps/api/internal/progress"
 	"github.com/arifinoid/eng-geek/apps/api/internal/srs"
 	"github.com/arifinoid/eng-geek/apps/api/internal/store"
 	"github.com/arifinoid/eng-geek/apps/api/internal/tts"
+	"github.com/arifinoid/eng-geek/apps/api/internal/writing"
 )
 
 // Server holds the dependencies shared by the API handlers.
@@ -33,6 +35,7 @@ type Server struct {
 	progress    *progress.Service
 	plans       *plan.Service
 	cards       *srs.Service
+	writing     *writing.Service
 	logger      *slog.Logger
 }
 
@@ -45,6 +48,7 @@ func NewServer(
 	progressSvc *progress.Service,
 	plans *plan.Service,
 	cards *srs.Service,
+	writingSvc *writing.Service,
 	logger *slog.Logger,
 ) *Server {
 	return &Server{
@@ -55,6 +59,7 @@ func NewServer(
 		progress:    progressSvc,
 		plans:       plans,
 		cards:       cards,
+		writing:     writingSvc,
 		logger:      logger,
 	}
 }
@@ -74,6 +79,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/profiles/{profileId}/gate", s.getGate)
 	mux.HandleFunc("GET /api/v1/profiles/{profileId}/plan", s.getPlan)
 	mux.HandleFunc("POST /api/v1/srs-reviews", s.createSrsReview)
+	mux.HandleFunc("POST /api/v1/writing-submissions", s.createWritingSubmission)
 	return mux
 }
 
@@ -356,6 +362,60 @@ func (s *Server) createAttempt(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "internal", "could not record the attempt")
 	default:
 		writeJSON(w, http.StatusCreated, newAttemptResponse(result))
+	}
+}
+
+type createWritingSubmissionRequest struct {
+	ProfileID   int64  `json:"profileId"`
+	ActivityID  int64  `json:"activityId"`
+	Text        string `json:"text"`
+	DurationSec int32  `json:"durationSec"`
+}
+
+func (s *Server) createWritingSubmission(w http.ResponseWriter, r *http.Request) {
+	var body createWritingSubmissionRequest
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&body); err != nil {
+		writeError(w, http.StatusBadRequest, "invalid_body", "request body must be valid JSON")
+		return
+	}
+	if body.ProfileID <= 0 {
+		writeError(w, http.StatusBadRequest, "invalid_profile_id", "profileId must be a positive integer")
+		return
+	}
+	if body.ActivityID <= 0 {
+		writeError(w, http.StatusBadRequest, "invalid_activity_id", "activityId must be a positive integer")
+		return
+	}
+
+	result, err := s.writing.Submit(r.Context(), writing.Request{
+		ProfileID:   body.ProfileID,
+		ActivityID:  body.ActivityID,
+		Text:        body.Text,
+		DurationSec: body.DurationSec,
+	})
+	var tooShort *writing.TooShortError
+	switch {
+	case errors.Is(err, attempt.ErrProfileNotFound):
+		writeError(w, http.StatusNotFound, "profile_not_found", "profile not found")
+	case errors.Is(err, attempt.ErrActivityNotFound):
+		writeError(w, http.StatusNotFound, "activity_not_found", "activity not found")
+	case errors.Is(err, writing.ErrNotWriting):
+		writeError(w, http.StatusBadRequest, "not_writing", "activity is not a writing activity")
+	case errors.Is(err, writing.ErrInvalidText):
+		writeError(w, http.StatusBadRequest, "empty_answer", "answer must not be empty")
+	case errors.Is(err, writing.ErrInvalidDuration):
+		writeError(w, http.StatusBadRequest, "invalid_duration", "durationSec must not be negative")
+	case errors.As(err, &tooShort):
+		writeError(w, http.StatusBadRequest, "answer_too_short", tooShort.Error())
+	case errors.Is(err, feedback.ErrUnavailable):
+		writeError(w, http.StatusServiceUnavailable, "feedback_unavailable", "writing feedback is not configured")
+	case err != nil:
+		s.logger.Error("submit writing", "err", err)
+		writeError(w, http.StatusInternalServerError, "internal", "could not grade the writing")
+	default:
+		writeJSON(w, http.StatusCreated, newAttemptResponse(result.Attempt))
 	}
 }
 

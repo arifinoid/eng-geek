@@ -130,6 +130,14 @@ export interface Attempt {
   created_at: string;
 }
 
+export interface WritingSubmissionRequest {
+  profileId: number;
+  activityId: number;
+  text: string;
+  /** @minimum 0 */
+  durationSec?: number;
+}
+
 export type SkillRatingSkill = typeof SkillRatingSkill[keyof typeof SkillRatingSkill];
 
 

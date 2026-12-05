@@ -14,7 +14,7 @@ bekerja di luar negeri. Progres dicatat per level CEFR dan per skill
 | Backend | Go 1.24+, stdlib `net/http` (routing Go 1.22+) di `apps/api` |
 | DB | Postgres, `pgx/v5`, `sqlc` (typed queries), `goose` (migrations) |
 | Background jobs | `River` (Postgres-backed) untuk AI feedback dan transkripsi |
-| AI | Anthropic Go SDK (writing/speaking feedback), Whisper (speech-to-text) |
+| AI | Anthropic API (writing/speaking feedback), Whisper (speech-to-text) |
 | Frontend | TypeScript PWA: Next.js 16 App Router, static export (`output: export`), next-intl (`id`/`en`), Tailwind 4, Serwist — di `apps/web` |
 | API contract | OpenAPI 3.1 di `packages/api-contract`; Go digenerate (oapi-codegen), TS client digenerate (orval) ke `packages/api-client` |
 | Monorepo | Bun workspaces (`apps/*`, `packages/*`), root `package.json` |
@@ -38,9 +38,11 @@ apps/api/            Go module: github.com/arifinoid/eng-geek/apps/api
   internal/plan/     rencana harian 30 menit (dashboard + antrean SRS)
   internal/progress/ evaluasi + apply gate (CompleteLevel + StartLevel)
   internal/content/  parser + validator konten YAML (pure)
+  internal/feedback/ rubrik penilaian AI + provider Anthropic (writing/speaking)
   internal/rating/   Elo per skill (pure, no DB)
   internal/srs/      SM-2 SRS (pure) + layanan kartu (due, review)
   internal/tts/      spec audio -> URL + generator MP3 (OpenAI)
+  internal/writing/  submit jawaban -> nilai AI -> catat attempt
   internal/store/    output sqlc (generated, jangan edit)
   internal/config/   env config (PORT, DATABASE_URL, STATIC_DIR)
   content/a1/        konten A1 sebagai YAML
@@ -125,7 +127,8 @@ API Contract: `GET /api/v1/profiles?householdId=`, `GET /api/v1/profiles/{profil
 `GET /api/v1/units/{unitId}/activities`, `GET /api/v1/activities/{activityId}`,
 `POST /api/v1/attempts`, `GET /api/v1/profiles/{profileId}/gate?level=`,
 `POST /api/v1/assessments`, `GET /api/v1/profiles/{profileId}/assessments?limit=`,
-`GET /api/v1/profiles/{profileId}/plan`, `POST /api/v1/srs-reviews`.
+`GET /api/v1/profiles/{profileId}/plan`, `POST /api/v1/srs-reviews`,
+`POST /api/v1/writing-submissions`.
 Response memakai DTO di `internal/api` supaya tipe enum sqlc
 (mis. `NullTrack`) serialisasi sesuai kontrak (`null`/string). Mount `/api/v1/` di
 `cmd/server` tanpa method supaya routing method (GET/POST) diatur muxe API.

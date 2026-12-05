@@ -55,6 +55,11 @@ SHA="$(git rev-parse --short HEAD)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
+# Audio files are committed (D-029), so a checkout without them ships a web
+# build where every listening question falls back to the transcript.
+log "verify audio files"
+"$BUN" run check:audio
+
 log "build web (static export)"
 "$BUN" install --frozen-lockfile
 "$BUN" run build:web

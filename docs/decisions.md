@@ -196,10 +196,30 @@ alloy untuk en-US, fable untuk en-GB/UK/AU; speed slow 0.75 / normal 1.0 /
 fast 1.25). Content menyimpan spec `"tts:<locale>:<speed>"`; API me-resolve spec
 menjadi `/audio/<sha256(spec + "\x00" + text)>.mp3` saat activity disajikan
 (`tts.ResolveAudio`), bukan menyimpan URL di DB. Nama file = hash yang sama, jadi
-file di `apps/web/public/audio/` adalah cache murni dan re-run idempoten;
-direktori ini di-gitignore dan dibangkitkan sebelum `build:web` (deploy menyusun
-static export dari working tree). Alasan: row konten lama tetap mendapat audio
-tanpa migration, dan audio tidak pernah stale terhadap teks.
+file di `apps/web/public/audio/` adalah cache murni dan re-run idempoten.
+Alasan: row konten lama tetap mendapat audio tanpa migration, dan audio tidak
+pernah stale terhadap teks.
+
+File MP3 **di-commit** (D-029). `apps/web/public/` masuk ke static export, jadi
+audio ikut ke `out/` dan oleh karena itu ke Docker dan release VPS tanpa env API
+key. Pilihan ini menggantikan rencana lama "audio di-gitignore, generate saat
+build/deploy": generate saat deploy membuat rilis gagal kalau OpenAI down atau
+kehabisan credit, dan Docker build butuh secret di build arg.
+
+## D-029: File audio TTS di-commit ke repo
+
+`apps/web/public/audio/` tidak di-gitignore. `cmd/tts` tetap sumber audio dan
+tetap idempoten (nama file = hash spec + teks, file yang ada dilewati), tapi hasilnya
+disimpan di repo, bukan dibangkitkan saat deploy. `public/` ikut ke static export,
+jadi `build:web`, Docker, dan `deploy/vps/deploy.sh` otomatis membawa audio.
+
+Alasan: deploy dan Docker build sebelumnya tidak pernah menghasilkan audio, jadi
+soal listening di web selalu jatuh ke fallback transkrip, dan VPS tidak akan pernah
+punya audio tanpa langkah manual. Generate saat deploy juga membuat rilis bergantung
+ pada OpenAI (down/credit -> deploy gagal) dan memerlukan secret di build arg.
+
+Konsekuensi: repo bertambah ~36 MP3 (~2-5 MB). Regenerate hanya perlu
+`OPENAI_API_KEY` saat konten berubah.
 
 ## Open decisions
 

@@ -188,6 +188,19 @@ skill (D-010). Halaman `/today` menampilkan ringkasan + review kartu (term -> ar
 -> grade) + aktivitas yang disarankan. Alasan: build order #2, tracker jadi
 kebiasaan harian; plan tidak menghitung ulang aturan dashboard, hanya menyusunnya.
 
+## D-028: TTS OpenAI + resolve-at-read, file content-addressed
+
+`apps/api/cmd/tts` membangkitkan MP3 dari `script`/`lines` via OpenAI TTS API
+(`tts-1-hd` default, `OPENAI_API_KEY` wajib, `OPENAI_TTS_MODEL` opsional; voice
+alloy untuk en-US, fable untuk en-GB/UK/AU; speed slow 0.75 / normal 1.0 /
+fast 1.25). Content menyimpan spec `"tts:<locale>:<speed>"`; API me-resolve spec
+menjadi `/audio/<sha256(spec + "\x00" + text)>.mp3` saat activity disajikan
+(`tts.ResolveAudio`), bukan menyimpan URL di DB. Nama file = hash yang sama, jadi
+file di `apps/web/public/audio/` adalah cache murni dan re-run idempoten;
+direktori ini di-gitignore dan dibangkitkan sebelum `build:web` (deploy menyusun
+static export dari working tree). Alasan: row konten lama tetap mendapat audio
+tanpa migration, dan audio tidak pernah stale terhadap teks.
+
 ## Open decisions
 
 - Gate A2->B1 dan seterusnya: sementara reuse pola 80% / 70% / next-level-min.
@@ -196,7 +209,6 @@ kebiasaan harian; plan tidak menghitung ulang aturan dashboard, hanya menyusunny
   `delta * 0.5` untuk pengulangan.
 - Threshold hysteresis (~25 poin) perlu diverifikasi dengan data nyata.
 - `activity_type`: tambah `reading`, atau tetap `quiz` + `passage`.
-- Provider TTS & voice (US vs UK; campur aksen mulai A2).
 - Unlock unit awal kalau 80% unit selesai.
 - Review week shared: jadwal bersama atau masing-masing profil.
 - Nurse: IELTS atau OET, negara mana, tanggal exam.

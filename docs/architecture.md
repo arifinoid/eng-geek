@@ -27,7 +27,7 @@ bekerja di luar negeri. Progres dicatat per level CEFR dan per skill
 apps/api/            Go module: github.com/arifinoid/eng-geek/apps/api
   cmd/server/        HTTP server (/api/v1 + healthz + static export)
   cmd/seed/          seeder YAML -> Postgres (idempotent)
-  cmd/tts/           script/lines -> audio (rencana)
+  cmd/tts/           script/lines -> MP3 (OpenAI TTS, content-addressed)
   db/migrations/     migrations goose (source of truth schema)
   db/queries/        query sqlc per domain
   internal/api/      handler HTTP /api/v1 (mapping request/JSON)
@@ -40,6 +40,7 @@ apps/api/            Go module: github.com/arifinoid/eng-geek/apps/api
   internal/content/  parser + validator konten YAML (pure)
   internal/rating/   Elo per skill (pure, no DB)
   internal/srs/      SM-2 SRS (pure) + layanan kartu (due, review)
+  internal/tts/      spec audio -> URL + generator MP3 (OpenAI)
   internal/store/    output sqlc (generated, jangan edit)
   internal/config/   env config (PORT, DATABASE_URL, STATIC_DIR)
   content/a1/        konten A1 sebagai YAML

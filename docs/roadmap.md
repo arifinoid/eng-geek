@@ -65,7 +65,7 @@ sudah memberi nilai di minggu pertama.
 - [x] Web dashboard + latihan: profile picker, dashboard, daftar unit, activity runner (vocab/quiz/listening dinilai di client; writing/speaking tampil "coming soon").
 - [x] Gate A1->A2 + checkpoint/placement: `GET /api/v1/profiles/{id}/gate`, `POST /api/v1/assessments`, `GET /api/v1/profiles/{id}/assessments` + halaman `/levels` (checklist, form skor manual, riwayat).
 - [x] Daily plan + SRS review: `GET /api/v1/profiles/{id}/plan`, `POST /api/v1/srs-reviews` + halaman `/today` (review kartu, aktivitas yang disarankan).
-- [ ] `apps/api/cmd/tts`.
+- [x] `apps/api/cmd/tts` (OpenAI TTS, audio content-addressed di `apps/web/public/audio/`).
 - [ ] River + integrasi AI.
 - [ ] Konten A1 lengkap (unit 1, 3-16 + 2 checkpoint set + placement).
 

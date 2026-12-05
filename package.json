@@ -9,6 +9,7 @@
   "scripts": {
     "dev:api": "go -C apps/api run ./cmd/server",
     "seed:api": "go -C apps/api run ./cmd/seed",
+    "tts:api": "go -C apps/api run ./cmd/tts",
     "dev:web": "bun run --filter @eng-geek/web dev",
     "build:web": "bun run --filter @eng-geek/web build",
     "lint:web": "bun run --filter @eng-geek/web lint",

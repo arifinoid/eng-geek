@@ -190,9 +190,10 @@ TTS: `apps/api/cmd/tts` membangkitkan audio dari `script`/`lines` via OpenAI TTS
 lalu menulis MP3 ke `apps/web/public/audio/` (env `OPENAI_API_KEY`, model
 `OPENAI_TTS_MODEL` opsional). Nama file = SHA-256(spec + teks), jadi cache dan
 deterministik; `tts.ResolveAudio` mengubah spec di content menjadi
-`/audio/<hash>.mp3` saat API menyajikan activity. Direktori audio di-gitignore dan
-dibangkitkan sebelum `build:web`/deploy (deploy menyusun static export dari working
-tree).
+`/audio/<hash>.mp3` saat API menyajikan activity. File MP3 di-commit ke repo: `public/`
+ masuk ke static export, jadi `build:web`, Docker, dan deploy VPS membawa audio
+tanpa perlu env API key. `OPENAI_API_KEY` (model `OPENAI_TTS_MODEL` opsional) hanya
+dipakai saat regenerate setelah konten berubah.
 
 ## Authoring prompt
 

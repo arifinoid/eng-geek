@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 4
+  position: 4
+  track: null
+  title: Present Simple
+
+vocab:
+  - {term: work, meaning: to do a job, example: "I work in an office."}
+  - {term: study, meaning: to learn about a subject, example: "She studies English."}
+  - {term: play, meaning: to do a sport or a game, example: "He plays football."}
+  - {term: watch, meaning: to look at a screen or TV, example: "We watch TV at night."}
+  - {term: like, meaning: to enjoy something, example: "I like coffee."}
+  - {term: want, meaning: to wish for something, example: "She wants a new book."}
+  - {term: need, meaning: to require something, example: "I need help."}
+  - {term: live, meaning: to have your home in a place, example: "They live in Japan."}
+  - {term: speak, meaning: to use a language, example: "He speaks English."}
+  - {term: eat, meaning: to put food in your mouth, example: "We eat rice."}
+  - {term: drink, meaning: to take liquid into your mouth, example: "She drinks water."}
+  - {term: go, meaning: to move to a place, example: "I go to work at eight."}
+  - {term: come, meaning: to move to this place, example: "Come here, please."}
+  - {term: start, meaning: to begin, example: "The class starts at nine."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 870
+    content:
+      questions:
+        - {prompt: "Which word means to do a job?", options: [work, study, play], answer: 0}
+        - {prompt: "Which word means to enjoy something?", options: [need, like, want], answer: 1}
+        - {prompt: "Which word means to use a language?", options: [speak, eat, go], answer: 0}
+        - {prompt: "Which word means to begin?", options: [start, come, live], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 870
+    content:
+      questions:
+        - {prompt: "She ___ English.", options: [study, studies, studying], answer: 1, explain: "He, she, it adds -s."}
+        - {prompt: "They ___ football on Sunday.", options: [play, plays, playing], answer: 0, explain: "They takes the base verb."}
+        - {prompt: "He ___ TV in the evening.", options: [watch, watches, watching], answer: 1, explain: "He takes -es after watch."}
+        - {prompt: "I ___ coffee.", options: [like, likes, liking], answer: 0, explain: "I takes the base verb."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 880
+    content:
+      questions:
+        - {prompt: "___ you live in Japan?", options: [Do, Does, Is], answer: 0, explain: "Questions with you use 'do'."}
+        - {prompt: "___ she work here?", options: [Do, Does, Are], answer: 1, explain: "Questions with she use 'does'."}
+        - {prompt: "He ___ not like tea.", options: [do, does, is], answer: 1, explain: "Negatives with he use 'does not'."}
+        - {prompt: "They ___ not play tennis.", options: [do, does, are], answer: 0, explain: "Negatives with they use 'do not'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 860
+    content:
+      script: "Anna works in a shop. She starts at eight o'clock. She likes her job. She does not work on Sunday."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "Where does Anna work?", options: ["In a shop", "In an office", "In a school"], answer: 0}
+        - {prompt: "What time does she start?", options: ["Eight o'clock", "Nine o'clock", "Seven o'clock"], answer: 0}
+        - {prompt: "Does she work on Sunday?", options: ["No", "Yes"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 880
+    content:
+      script: "Do you speak English? Yes, I do. Does your brother speak English? No, he does not."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Does the person speak English?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "Does the brother speak English?", options: ["No", "Yes"], answer: 0}
+        - {prompt: "Who speaks English?", options: ["The person", "The brother", "Both"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 870
+    content:
+      passage: "Tom lives in Brazil. He works in a shop. He starts at nine and finishes at five. He likes his job. He does not work on Saturday."
+      questions:
+        - {prompt: "Where does Tom live?", options: [Brazil, Japan, Peru], answer: 0}
+        - {prompt: "Where does he work?", options: ["In a shop", "In a hospital", "In an office"], answer: 0}
+        - {prompt: "Does he work on Saturday?", options: ["No", "Yes"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 890
+    content:
+      prompt: "Write 4 sentences about a friend. Say where he or she lives, works or studies, and what he or she likes."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "My friend Ana lives in Peru. She studies English. She likes books. She does not like coffee."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 860
+    content:
+      mode: shadow
+      lines:
+        - "I work in an office."
+        - "She studies English."
+        - "Do you like coffee?"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 890
+    content:
+      mode: answer
+      questions: ["Where do you live?", "Where do you work or study?", "What do you like?"]
+      expected_keywords: [live, work, like]

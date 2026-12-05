@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 1
+  position: 1
+  track: null
+  title: Alphabet and Sounds
+
+vocab:
+  - {term: alphabet, meaning: all the letters of a language, example: "The English alphabet has 26 letters."}
+  - {term: letter, meaning: one character of the alphabet, example: "A is a letter."}
+  - {term: word, meaning: a group of letters with a meaning, example: "Cat is a word."}
+  - {term: spell, meaning: to say the letters of a word, example: "How do you spell your name?"}
+  - {term: repeat, meaning: to say something again, example: "Repeat after me."}
+  - {term: listen, meaning: to pay attention to a sound, example: "Listen to the word."}
+  - {term: speak, meaning: to say words with your mouth, example: "Speak slowly, please."}
+  - {term: read, meaning: to look at words and understand them, example: "Read the word out loud."}
+  - {term: write, meaning: to make letters or words on paper, example: "Write your name here."}
+  - {term: classroom, meaning: the room where you study, example: "Our classroom is big."}
+  - {term: board, meaning: the white surface the teacher writes on, example: "Look at the board."}
+  - {term: book, meaning: pages with words for reading, example: "Open your book."}
+  - {term: pen, meaning: a tool for writing, example: "I write with a pen."}
+  - {term: paper, meaning: the material you write on, example: "Write on the paper."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 840
+    content:
+      questions:
+        - {prompt: "Which word means all the letters of a language?", options: [alphabet, letter, word], answer: 0}
+        - {prompt: "Which word means to say the letters of a word?", options: [repeat, spell, listen], answer: 1}
+        - {prompt: "Which word means the room where you study?", options: [classroom, board, book], answer: 0}
+        - {prompt: "Which word means to say something again?", options: [repeat, write, read], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 840
+    content:
+      questions:
+        - {prompt: "___ is a letter.", options: [A, Apple, And], answer: 0, explain: "A is a single letter."}
+        - {prompt: "A is a ___.", options: [word, letter, number], answer: 1, explain: "A is one character of the alphabet."}
+        - {prompt: "How do you ___ your name?", options: [spell, listen, read], answer: 0, explain: "Spelling means saying the letters."}
+        - {prompt: "Open your ___.", options: [pen, book, board], answer: 1, explain: "You open a book."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 850
+    content:
+      questions:
+        - {prompt: "Repeat ___ me.", options: [after, on, at], answer: 0, explain: "The phrase is 'repeat after me'."}
+        - {prompt: "Look ___ the board.", options: [to, at, in], answer: 1, explain: "The phrase is 'look at'."}
+        - {prompt: "Write ___ the paper.", options: [in, on, at], answer: 1, explain: "You write on paper."}
+        - {prompt: "I write ___ a pen.", options: [with, by, on], answer: 0, explain: "You write with a pen."}
+
+  - type: listening
+    skill: listening
+    difficulty: 830
+    content:
+      script: "Listen and repeat. A. B. C. D. E. F. G. H. I. J. K. L. M. N. O. P. Q. R. S. T. U. V. W. X. Y. Z."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "How many letters are in the English alphabet?", options: ["26", "24", "30"], answer: 0}
+        - {prompt: "Which letter comes after B?", options: [C, D, E], answer: 0}
+        - {prompt: "Which letter is last?", options: [Y, Z, X], answer: 1}
+
+  - type: listening
+    skill: listening
+    difficulty: 850
+    content:
+      script: "Teacher: How do you spell your name? Student: A-N-A. Teacher: Good. Repeat after me. Student: Ana."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "How does the student spell her name?", options: ["A-N-A", "A-N-N", "A-M-A"], answer: 0}
+        - {prompt: "What does the teacher ask the student to do next?", options: ["Repeat", "Write", "Read"], answer: 0}
+        - {prompt: "Who spells the name?", options: ["The student", "The teacher", "Both"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 840
+    content:
+      passage: "Ana is in the classroom. She has a book and a pen. The teacher writes on the board. Ana reads and repeats the words."
+      questions:
+        - {prompt: "Where is Ana?", options: ["In the classroom", "In the office", "At home"], answer: 0}
+        - {prompt: "What does the teacher write on?", options: [The board, The book, The paper], answer: 0}
+        - {prompt: "What does Ana do?", options: ["Reads and repeats", "Writes and listens", "Speaks and spells"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 860
+    content:
+      prompt: "Write the first six letters of the alphabet. Then write your name."
+      min_words: 10
+      rubric: [task, spelling, letters, neatness]
+      model_answer: "A B C D E F. My name is Ana."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 830
+    content:
+      mode: shadow
+      lines:
+        - "Listen and repeat."
+        - "A. B. C."
+        - "How do you spell your name?"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 860
+    content:
+      mode: answer
+      questions: ["What is your name?", "How do you spell your name?", "What is this? (point to a book)"]
+      expected_keywords: [name, spell, book]

@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 8
+  position: 8
+  track: null
+  title: Can, Can't and Questions
+
+vocab:
+  - {term: can, meaning: to be able to do something, example: "I can swim."}
+  - {term: swim, meaning: to move through water, example: "She can swim fast."}
+  - {term: run, meaning: to move fast on foot, example: "He can run far."}
+  - {term: sing, meaning: to make music with your voice, example: "They can sing."}
+  - {term: dance, meaning: to move to music, example: "We can dance."}
+  - {term: drive, meaning: to use a car, example: "My father can drive."}
+  - {term: cook, meaning: to make food, example: "I can cook rice."}
+  - {term: read, meaning: to understand words on paper, example: "She can read English."}
+  - {term: write, meaning: to make words on paper, example: "He can write his name."}
+  - {term: where, meaning: a question word for a place, example: "Where is the book?"}
+  - {term: when, meaning: a question word for time, example: "When is the class?"}
+  - {term: who, meaning: a question word for a person, example: "Who is she?"}
+  - {term: what, meaning: a question word for a thing, example: "What is this?"}
+  - {term: why, meaning: a question word for a reason, example: "Why are you late?"}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 910
+    content:
+      questions:
+        - {prompt: "Which word means to move through water?", options: [swim, run, dance], answer: 0}
+        - {prompt: "Which word means to use a car?", options: [drive, cook, sing], answer: 0}
+        - {prompt: "Which question word asks about a place?", options: [where, when, who], answer: 0}
+        - {prompt: "Which question word asks about a reason?", options: [why, what, who], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 910
+    content:
+      questions:
+        - {prompt: "I ___ swim.", options: [can, cans, canning], answer: 0, explain: "'Can' does not change form."}
+        - {prompt: "She ___ not drive.", options: [can, cans, canning], answer: 0, explain: "'Can' stays the same; use 'can not'."}
+        - {prompt: "___ you dance?", options: [Can, Does, Are], answer: 0, explain: "Ability questions use 'can'."}
+        - {prompt: "___ he sing?", options: [Can, Does, Is], answer: 0, explain: "Ability questions use 'can'."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 920
+    content:
+      questions:
+        - {prompt: "___ is the book?", options: [Where, When, Who], answer: 0, explain: "A place question uses 'where'."}
+        - {prompt: "___ is the class?", options: [When, Who, What], answer: 0, explain: "A time question uses 'when'."}
+        - {prompt: "___ is she?", options: [Who, Where, Why], answer: 0, explain: "A person question uses 'who'."}
+        - {prompt: "___ are you late?", options: [Why, Where, What], answer: 0, explain: "A reason question uses 'why'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 900
+    content:
+      script: "Can you swim? Yes, I can. Can you dance? No, I can't. I can sing, but I can't drive."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "Can the person swim?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "Can the person dance?", options: ["No", "Yes"], answer: 0}
+        - {prompt: "What can the person do?", options: ["Sing", "Drive", "Dance"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 920
+    content:
+      script: "Where is the book? It is on the table. When is the class? It is at nine. Who is she? She is my teacher."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Where is the book?", options: ["On the table", "In the bag", "On the chair"], answer: 0}
+        - {prompt: "When is the class?", options: ["At nine", "At eight", "At ten"], answer: 0}
+        - {prompt: "Who is she?", options: ["The teacher", "The student", "The doctor"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 910
+    content:
+      passage: "Ana can cook and dance. She can't drive. She can speak English. She can't swim. Her brother can run fast and sing. He can't cook."
+      questions:
+        - {prompt: "What can Ana do?", options: ["Cook and dance", "Drive and swim", "Run and sing"], answer: 0}
+        - {prompt: "Can Ana swim?", options: ["No", "Yes"], answer: 0}
+        - {prompt: "Who can sing?", options: ["Her brother", "Ana", "Both"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 930
+    content:
+      prompt: "Write 4 sentences about what you can and can't do. Say two things you can do and two things you can't do."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "I can cook and read. I can't swim or drive. I can speak English. I can't sing."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 900
+    content:
+      mode: shadow
+      lines:
+        - "I can swim."
+        - "Can you dance?"
+        - "Where is the book?"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 930
+    content:
+      mode: answer
+      questions: ["Can you swim?", "Can you drive?", "What can you do?"]
+      expected_keywords: [can, can't, swim]

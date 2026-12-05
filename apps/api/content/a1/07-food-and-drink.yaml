@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 7
+  position: 7
+  track: null
+  title: Food and Drink
+
+vocab:
+  - {term: rice, meaning: small white or brown grains you cook, example: "We eat rice every day."}
+  - {term: bread, meaning: food made from flour, example: "I have bread for breakfast."}
+  - {term: milk, meaning: a white drink from cows, example: "She drinks milk."}
+  - {term: water, meaning: a clear drink with no taste, example: "Drink water, please."}
+  - {term: coffee, meaning: a hot brown drink, example: "He wants a cup of coffee."}
+  - {term: tea, meaning: a hot drink from leaves, example: "I like tea with milk."}
+  - {term: apple, meaning: a round red or green fruit, example: "An apple a day."}
+  - {term: banana, meaning: a long yellow fruit, example: "She eats a banana."}
+  - {term: meat, meaning: food from animals, example: "They cook meat for dinner."}
+  - {term: fish, meaning: an animal from the sea you can eat, example: "We eat fish on Friday."}
+  - {term: vegetable, meaning: "a plant you eat, like carrots", example: "Carrots are vegetables."}
+  - {term: fruit, meaning: sweet food like apples and bananas, example: "Fruit is good for you."}
+  - {term: hungry, meaning: needing food, example: "I am hungry."}
+  - {term: thirsty, meaning: needing a drink, example: "He is thirsty."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 900
+    content:
+      questions:
+        - {prompt: "Which word means needing food?", options: [hungry, thirsty, tired], answer: 0}
+        - {prompt: "Which word means a long yellow fruit?", options: [apple, banana, orange], answer: 1}
+        - {prompt: "Which word means needing a drink?", options: [thirsty, hungry, sleepy], answer: 0}
+        - {prompt: "Which word means a hot brown drink?", options: [tea, coffee, water], answer: 1}
+
+  - type: quiz
+    skill: reading
+    difficulty: 900
+    content:
+      questions:
+        - {prompt: "I ___ an apple every day.", options: [eat, eats, eating], answer: 0, explain: "I takes the base verb."}
+        - {prompt: "She ___ milk for breakfast.", options: [drink, drinks, drinking], answer: 1, explain: "She takes -s."}
+        - {prompt: "___ you like coffee?", options: [Do, Does, Are], answer: 0, explain: "Questions with you use 'do'."}
+        - {prompt: "He ___ not eat meat.", options: [do, does, is], answer: 1, explain: "Negatives with he use 'does not'."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 910
+    content:
+      questions:
+        - {prompt: "I want ___ water.", options: [a, some, an], answer: 1, explain: "Water is uncountable, so use 'some'."}
+        - {prompt: "She eats ___ banana.", options: [a, some, any], answer: 0, explain: "A banana is countable, so use 'a'."}
+        - {prompt: "There are ___ apples.", options: [a, some, an], answer: 1, explain: "Apples are plural and countable, so use 'some'."}
+        - {prompt: "He drinks ___ milk.", options: [a, an, some], answer: 2, explain: "Milk is uncountable, so use 'some'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 890
+    content:
+      script: "For breakfast I have bread and milk. For lunch I eat rice and fish. For dinner I cook vegetables. I drink water all day."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What does she have for breakfast?", options: ["Bread and milk", "Rice and fish", "Vegetables"], answer: 0}
+        - {prompt: "What does she eat for lunch?", options: ["Rice and fish", "Bread and milk", "Fruit"], answer: 0}
+        - {prompt: "What does she drink all day?", options: ["Water", "Coffee", "Tea"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 910
+    content:
+      script: "Are you hungry? Yes, I am. What do you want? I want rice and meat. Are you thirsty? No, I am not. I want an apple for dessert."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Is the person hungry?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "What food does the person want?", options: ["Rice and meat", "Bread and milk", "Fish and vegetables"], answer: 0}
+        - {prompt: "What does the person want for dessert?", options: ["An apple", "A banana", "An orange"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 900
+    content:
+      passage: "Tom likes fruit. He eats an apple every day. He drinks water, not coffee. He is not hungry in the morning. He has bread and tea for breakfast."
+      questions:
+        - {prompt: "What does Tom eat every day?", options: ["An apple", "A banana", "Bread"], answer: 0}
+        - {prompt: "What does he drink?", options: ["Water", "Coffee", "Milk"], answer: 0}
+        - {prompt: "What does he have for breakfast?", options: ["Bread and tea", "Rice and fish", "Milk and fruit"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 920
+    content:
+      prompt: "Write 4 sentences about food and drink. Say what you eat and drink for breakfast, lunch, and dinner."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "For breakfast I have bread and milk. For lunch I eat rice and fish. For dinner I cook vegetables. I drink water all day."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 890
+    content:
+      mode: shadow
+      lines:
+        - "I am hungry."
+        - "I want rice and meat."
+        - "Drink water, please."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 920
+    content:
+      mode: answer
+      questions: ["Are you hungry or thirsty?", "What do you eat for breakfast?", "Do you like coffee or tea?"]
+      expected_keywords: [hungry, breakfast, coffee]

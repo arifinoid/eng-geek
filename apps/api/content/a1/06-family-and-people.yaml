@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 6
+  position: 6
+  track: null
+  title: Family and People
+
+vocab:
+  - {term: mother, meaning: your parent who is a woman, example: "My mother is a nurse."}
+  - {term: father, meaning: your parent who is a man, example: "His father works in a bank."}
+  - {term: sister, meaning: a girl or woman in your family, example: "I have one sister."}
+  - {term: brother, meaning: a boy or man in your family, example: "My brother is a student."}
+  - {term: daughter, meaning: a girl in the family, example: "Their daughter is six."}
+  - {term: son, meaning: a boy in the family, example: "He has one son."}
+  - {term: family, meaning: the people in your home, example: "My family is small."}
+  - {term: friend, meaning: a person you like, example: "She is my best friend."}
+  - {term: tall, meaning: high in height, example: "My father is tall."}
+  - {term: short, meaning: not tall, example: "My brother is short."}
+  - {term: young, meaning: not old, example: "Her sister is young."}
+  - {term: old, meaning: having many years, example: "My grandmother is old."}
+  - {term: kind, meaning: nice and helpful, example: "Our teacher is kind."}
+  - {term: happy, meaning: feeling good, example: "The family is happy."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 890
+    content:
+      questions:
+        - {prompt: "Which word means your parent who is a woman?", options: [mother, sister, daughter], answer: 0}
+        - {prompt: "Which word means a boy in the family?", options: [son, father, brother], answer: 0}
+        - {prompt: "Which word means not old?", options: [young, old, kind], answer: 0}
+        - {prompt: "Which word means nice and helpful?", options: [kind, tall, short], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 890
+    content:
+      questions:
+        - {prompt: "I ___ one sister.", options: [have, has, having], answer: 0, explain: "I takes 'have'."}
+        - {prompt: "She ___ two brothers.", options: [have, has, having], answer: 1, explain: "She takes 'has'."}
+        - {prompt: "He ___ a daughter.", options: [have, has, having], answer: 1, explain: "He takes 'has'."}
+        - {prompt: "They ___ a big family.", options: [have, has, having], answer: 0, explain: "They takes 'have'."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 900
+    content:
+      questions:
+        - {prompt: "This is ___ mother.", options: [my, his, her], answer: 0, explain: "'My' is for yourself."}
+        - {prompt: "That is ___ father.", options: [my, his, her], answer: 1, explain: "'His' is for a man."}
+        - {prompt: "___ sister is a doctor.", options: [She, Her, His], answer: 1, explain: "'Her' shows possession for a woman."}
+        - {prompt: "___ brother is tall.", options: [He, His, Her], answer: 1, explain: "'His' shows possession for a man."}
+
+  - type: listening
+    skill: listening
+    difficulty: 880
+    content:
+      script: "My family is small. I have one brother. He is young and short. My mother is tall and kind. My father works in a bank."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "How many brothers does the person have?", options: ["One", "Two", "None"], answer: 0}
+        - {prompt: "Who is tall?", options: ["The mother", "The brother", "The father"], answer: 0}
+        - {prompt: "Where does the father work?", options: ["In a bank", "In a hospital", "In a shop"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 900
+    content:
+      script: "Do you have any sisters? No, I do not. I have one brother. Is he old? No, he is young."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Does the person have sisters?", options: ["No", "Yes"], answer: 0}
+        - {prompt: "Does the person have a brother?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "Is the brother old?", options: ["No, he is young", "Yes, he is old"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 890
+    content:
+      passage: "Anna has a big family. She has two sisters and one brother. Her mother is a teacher. Her father is a doctor. Her sisters are young. Her brother is tall."
+      questions:
+        - {prompt: "How many sisters does Anna have?", options: ["Two", "One", "Three"], answer: 0}
+        - {prompt: "What is her mother's job?", options: ["A teacher", "A doctor", "A nurse"], answer: 0}
+        - {prompt: "Who is tall?", options: ["Her brother", "Her sisters", "Her mother"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 910
+    content:
+      prompt: "Write 4 sentences about your family. Say how many brothers and sisters you have, and describe one person."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "I have one brother. He is short. My mother is kind. My family is happy."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 880
+    content:
+      mode: shadow
+      lines:
+        - "I have one brother."
+        - "She has two sisters."
+        - "My mother is kind."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 910
+    content:
+      mode: answer
+      questions: ["How many brothers and sisters do you have?", "Who is in your family?", "Describe your mother or father."]
+      expected_keywords: [brother, sister, family]

@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 3
+  position: 3
+  track: null
+  title: Numbers, Time and Dates
+
+vocab:
+  - {term: number, meaning: a word or symbol for counting, example: "Seven is a number."}
+  - {term: time, meaning: what a clock shows, example: "What time is it?"}
+  - {term: clock, meaning: a thing that shows the time, example: "The clock is on the wall."}
+  - {term: day, meaning: "Monday, Tuesday and so on", example: "Today is a day of the week."}
+  - {term: week, meaning: seven days, example: "There are seven days in a week."}
+  - {term: month, meaning: "January, February and so on", example: "June is a month."}
+  - {term: year, meaning: twelve months, example: "2026 is a year."}
+  - {term: morning, meaning: the early part of the day, example: "I study in the morning."}
+  - {term: afternoon, meaning: the time after twelve o'clock, example: "We meet in the afternoon."}
+  - {term: evening, meaning: the time after work, example: "I watch TV in the evening."}
+  - {term: night, meaning: the dark time when you sleep, example: "Good night!"}
+  - {term: today, meaning: this day, example: "Today is Monday."}
+  - {term: tomorrow, meaning: the day after today, example: "See you tomorrow."}
+  - {term: yesterday, meaning: the day before today, example: "Yesterday was Sunday."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 860
+    content:
+      questions:
+        - {prompt: "Which word means what a clock shows?", options: [time, day, year], answer: 0}
+        - {prompt: "Which word means seven days?", options: [month, week, year], answer: 1}
+        - {prompt: "Which word means this day?", options: [today, tomorrow, yesterday], answer: 0}
+        - {prompt: "Which word means the day before today?", options: [yesterday, tomorrow, today], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 860
+    content:
+      questions:
+        - {prompt: "What ___ is it?", options: [time, day, year], answer: 0, explain: "We ask 'What time is it?'"}
+        - {prompt: "There are seven days in a ___.", options: [week, month, year], answer: 0, explain: "A week has seven days."}
+        - {prompt: "June is a ___.", options: [day, month, year], answer: 1, explain: "June is a month."}
+        - {prompt: "2026 is a ___.", options: [month, year, week], answer: 1, explain: "A year has twelve months."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 870
+    content:
+      questions:
+        - {prompt: "I study in the ___.", options: [morning, night, clock], answer: 0, explain: "People usually study in the morning."}
+        - {prompt: "See you ___.", options: [yesterday, tomorrow, today], answer: 1, explain: "'See you tomorrow' is for the next day."}
+        - {prompt: "___ was Sunday.", options: [Today, Tomorrow, Yesterday], answer: 2, explain: "Yesterday is the day before today."}
+        - {prompt: "Good ___!", options: [morning, afternoon, night], answer: 2, explain: "'Good night' is for sleeping."}
+
+  - type: listening
+    skill: listening
+    difficulty: 850
+    content:
+      script: "A: What time is it? B: It is seven o'clock. A: Seven in the morning? B: No, seven in the evening."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What time is it?", options: ["Seven o'clock", "Six o'clock", "Eight o'clock"], answer: 0}
+        - {prompt: "Is it morning?", options: ["No", "Yes"], answer: 0}
+        - {prompt: "When is it?", options: ["In the evening", "In the morning", "At night"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 870
+    content:
+      script: "Today is Monday. Tomorrow is Tuesday. Yesterday was Sunday. The week has seven days."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "What day is today?", options: [Monday, Tuesday, Sunday], answer: 0}
+        - {prompt: "What day is tomorrow?", options: [Tuesday, Monday, Sunday], answer: 0}
+        - {prompt: "How many days are in a week?", options: ["Seven", "Five", "Six"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 860
+    content:
+      passage: "Tom gets up at six o'clock in the morning. He works in the afternoon. He watches TV in the evening. He goes to bed at ten o'clock at night."
+      questions:
+        - {prompt: "What time does Tom get up?", options: ["Six o'clock", "Ten o'clock", "Two o'clock"], answer: 0}
+        - {prompt: "When does he work?", options: ["In the afternoon", "In the morning", "At night"], answer: 0}
+        - {prompt: "What time does he go to bed?", options: ["Ten o'clock", "Six o'clock", "Seven o'clock"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 880
+    content:
+      prompt: "Write 4 sentences about your day. Say what time you get up, work or study, and go to bed."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "I get up at six o'clock. I study in the morning. I work in the afternoon. I go to bed at ten o'clock."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 850
+    content:
+      mode: shadow
+      lines:
+        - "What time is it?"
+        - "It is seven o'clock."
+        - "Good night!"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 880
+    content:
+      mode: answer
+      questions: ["What time is it now?", "What day is today?", "What do you do in the evening?"]
+      expected_keywords: [time, day, evening]

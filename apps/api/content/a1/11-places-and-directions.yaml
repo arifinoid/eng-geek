@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 11
+  position: 11
+  track: null
+  title: Places and Directions
+
+vocab:
+  - {term: shop, meaning: a place where you buy things, example: "I go to the shop."}
+  - {term: hospital, meaning: a place for sick people, example: "She works in a hospital."}
+  - {term: school, meaning: a place where children study, example: "The school is near my house."}
+  - {term: park, meaning: a green place for walking, example: "We walk in the park."}
+  - {term: bank, meaning: a place for money, example: "He works in a bank."}
+  - {term: station, meaning: a place for trains and buses, example: "The train leaves the station."}
+  - {term: street, meaning: a road in a town, example: "Our school is in this street."}
+  - {term: near, meaning: close to, example: "The shop is near my house."}
+  - {term: next to, meaning: beside, example: "The bank is next to the shop."}
+  - {term: left, meaning: the opposite of right, example: "Turn left at the bank."}
+  - {term: right, meaning: the opposite of left, example: "Turn right at the park."}
+  - {term: straight, meaning: without turning, example: "Go straight ahead."}
+  - {term: turn, meaning: to change direction, example: "Turn left, please."}
+  - {term: where, meaning: a question word for a place, example: "Where is the hospital?"}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 940
+    content:
+      questions:
+        - {prompt: "Which word means a place for sick people?", options: [hospital, bank, school], answer: 0}
+        - {prompt: "Which word means close to?", options: [near, left, straight], answer: 0}
+        - {prompt: "Which word means without turning?", options: [straight, right, turn], answer: 0}
+        - {prompt: "Which word means the opposite of left?", options: [right, near, next], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 940
+    content:
+      questions:
+        - {prompt: "There ___ a shop near my house.", options: [is, are, be], answer: 0, explain: "A singular place takes 'is'."}
+        - {prompt: "There ___ two schools in this street.", options: [is, are, be], answer: 1, explain: "Plural places take 'are'."}
+        - {prompt: "The bank is ___ the shop.", options: [next to, near to, beside of], answer: 0, explain: "The phrase is 'next to'."}
+        - {prompt: "Turn ___ at the park.", options: [left, lefts, to left], answer: 0, explain: "'Turn left' does not take -s."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 950
+    content:
+      questions:
+        - {prompt: "___ is the hospital?", options: [Where, When, Who], answer: 0, explain: "A place question uses 'where'."}
+        - {prompt: "Go ___ and turn left.", options: [straight, right, near], answer: 0, explain: "'Go straight' means do not turn."}
+        - {prompt: "The school is ___ my house.", options: [near, next, left], answer: 0, explain: "'Near' means close to."}
+        - {prompt: "The station is ___ the bank.", options: [next to, near of, left of], answer: 0, explain: "The phrase is 'next to'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 930
+    content:
+      script: "Excuse me, where is the hospital? Go straight and turn left at the bank. The hospital is next to the park. Is it near? Yes, it is near."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "Where does the person want to go?", options: ["The hospital", "The bank", "The park"], answer: 0}
+        - {prompt: "Where do they turn left?", options: ["At the bank", "At the park", "At the school"], answer: 0}
+        - {prompt: "What is next to the hospital?", options: ["The park", "The bank", "The school"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 950
+    content:
+      script: "Is there a shop near here? Yes, there is. Go straight and turn right. The shop is next to the station. Thank you very much."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Is there a shop near here?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "Where do they turn right?", options: ["Before the shop", "At the station", "After the bank"], answer: 0}
+        - {prompt: "What is the shop next to?", options: ["The station", "The park", "The school"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 940
+    content:
+      passage: "Our street is small. There is a shop, a bank and a school. The bank is next to the shop. The school is near the park. The hospital is on the next street."
+      questions:
+        - {prompt: "What is next to the shop?", options: ["The bank", "The school", "The park"], answer: 0}
+        - {prompt: "What is the school near?", options: ["The park", "The bank", "The shop"], answer: 0}
+        - {prompt: "Where is the hospital?", options: ["On the next street", "Next to the shop", "Near the school"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 960
+    content:
+      prompt: "Write 4 sentences about your street or town. Say three places and where they are."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "There is a shop and a bank in my street. The bank is next to the shop. The school is near my house. The hospital is on the next street."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 930
+    content:
+      mode: shadow
+      lines:
+        - "Where is the hospital?"
+        - "Go straight and turn left."
+        - "The shop is next to the bank."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 960
+    content:
+      mode: answer
+      questions: ["Where is the shop near your house?", "How do you go to school?", "Is there a park near you?"]
+      expected_keywords: [shop, straight, park]

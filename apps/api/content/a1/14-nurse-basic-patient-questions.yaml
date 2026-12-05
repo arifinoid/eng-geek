@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 14
+  position: 14
+  track: nurse
+  title: Basic Patient Questions
+
+vocab:
+  - {term: patient, meaning: a person who is sick and sees a doctor, example: "The patient is in bed."}
+  - {term: nurse, meaning: a person who cares for sick people, example: "She is a nurse."}
+  - {term: doctor, meaning: a person who makes sick people well, example: "The doctor is here."}
+  - {term: pain, meaning: a bad feeling in your body, example: "I have a pain in my arm."}
+  - {term: medicine, meaning: something you take to get well, example: "Take this medicine."}
+  - {term: hospital, meaning: a place for sick people, example: "We work in a hospital."}
+  - {term: age, meaning: how old a person is, example: "What is your age?"}
+  - {term: allergy, meaning: a food or medicine that makes you sick, example: "Do you have an allergy?"}
+  - {term: sleep, meaning: to rest with your eyes closed, example: "Do you sleep well?"}
+  - {term: eat, meaning: to put food in your mouth, example: "Do you eat well?"}
+  - {term: drink, meaning: to take liquid into your mouth, example: "Drink water, please."}
+  - {term: hurt, meaning: to feel pain, example: "Where does it hurt?"}
+  - {term: help, meaning: to do something for someone, example: "Can I help you?"}
+  - {term: name, meaning: what people call you, example: "What is your name?"}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 970
+    content:
+      questions:
+        - {prompt: "Which word means a person who is sick?", options: [patient, nurse, doctor], answer: 0}
+        - {prompt: "Which word means a bad feeling in your body?", options: [pain, medicine, allergy], answer: 0}
+        - {prompt: "Which word means how old a person is?", options: [age, sleep, name], answer: 0}
+        - {prompt: "Which word means a food that makes you sick?", options: [allergy, medicine, hospital], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 970
+    content:
+      questions:
+        - {prompt: "The ___ is in bed.", options: [patient, nurse, doctor], answer: 0, explain: "The patient rests in bed."}
+        - {prompt: "She ___ a nurse.", options: [is, are, am], answer: 0, explain: "She takes 'is'."}
+        - {prompt: "Do you have an ___?", options: [allergy, pain, medicine], answer: 0, explain: "You have an allergy."}
+        - {prompt: "Where does it ___?", options: [hurt, hurts, hurting], answer: 0, explain: "'Does' takes the base verb."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 980
+    content:
+      questions:
+        - {prompt: "___ is your name?", options: [What, Where, Who], answer: 0, explain: "'What is your name?' is the standard question."}
+        - {prompt: "___ is your age?", options: [What, Where, Who], answer: 0, explain: "'What is your age?' is the standard question."}
+        - {prompt: "___ does it hurt?", options: [Where, When, Who], answer: 0, explain: "A place question uses 'where'."}
+        - {prompt: "___ you sleep well?", options: [Do, Does, Are], answer: 0, explain: "Questions with you use 'do'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 960
+    content:
+      script: "Good morning. I am your nurse. What is your name? How old are you? Where does it hurt? Do you have pain in your arm?"
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "Who is the speaker?", options: ["A nurse", "A doctor", "A patient"], answer: 0}
+        - {prompt: "What does the nurse ask first?", options: ["The patient's name", "The age", "The pain"], answer: 0}
+        - {prompt: "Where does it hurt?", options: ["In the arm", "In the head", "In the leg"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 980
+    content:
+      script: "Do you have an allergy? No, I don't. Do you sleep well? Yes, I do. Do you eat well? No, I don't eat much."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Does the patient have an allergy?", options: ["No", "Yes"], answer: 0}
+        - {prompt: "Does the patient sleep well?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "Does the patient eat much?", options: ["No", "Yes"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 970
+    content:
+      passage: "Maria is a nurse in a hospital. She helps the patients. She asks: What is your name? Where does it hurt? Do you have an allergy? She gives medicine to the patient."
+      questions:
+        - {prompt: "Where does Maria work?", options: ["In a hospital", "In a school", "In a shop"], answer: 0}
+        - {prompt: "Who does she help?", options: ["The patients", "The teachers", "The users"], answer: 0}
+        - {prompt: "What does she give the patient?", options: ["Medicine", "Water", "Food"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 990
+    content:
+      prompt: "Write 4 sentences about a patient. Ask their name, age, and where it hurts."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "Good morning. What is your name? How old are you? Where does it hurt? Do you have an allergy?"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 960
+    content:
+      mode: shadow
+      lines:
+        - "Good morning. I am your nurse."
+        - "What is your name?"
+        - "Where does it hurt?"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 990
+    content:
+      mode: answer
+      questions: ["What is your name?", "How old are you?", "Where does it hurt?"]
+      expected_keywords: [name, old, hurt]

@@ -67,7 +67,7 @@ sudah memberi nilai di minggu pertama.
 - [x] Daily plan + SRS review: `GET /api/v1/profiles/{id}/plan`, `POST /api/v1/srs-reviews` + halaman `/today` (review kartu, aktivitas yang disarankan).
 - [x] `apps/api/cmd/tts` (OpenAI TTS, audio content-addressed di `apps/web/public/audio/`).
 - [ ] River + integrasi AI.
-- [ ] Konten A1 lengkap (unit 1, 3-16 + 2 checkpoint set + placement).
+- [x] Konten A1 lengkap: 18 unit (14 shared + 2 engineer + 2 nurse), 162 activity, vocab per unit. Checkpoint set + placement content menyusul.
 
 ## Open questions
 

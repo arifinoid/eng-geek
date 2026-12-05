@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 14
+  position: 14
+  track: engineer
+  title: Introducing Your Job
+
+vocab:
+  - {term: engineer, meaning: a person who builds or designs things, example: "I am a software engineer."}
+  - {term: team, meaning: a group of people who work together, example: "I work with a team."}
+  - {term: project, meaning: a piece of work with a goal, example: "Our project is big."}
+  - {term: computer, meaning: a machine for work and the internet, example: "I work on a computer."}
+  - {term: code, meaning: instructions a computer reads, example: "I write code every day."}
+  - {term: office, meaning: a place where people work, example: "My office is near my home."}
+  - {term: company, meaning: a business, example: "Her company makes apps."}
+  - {term: manager, meaning: a person who leads a team, example: "Our manager is kind."}
+  - {term: language, meaning: "words people use, or a programming language", example: "English is a language."}
+  - {term: tool, meaning: something you use to do work, example: "This tool helps me."}
+  - {term: user, meaning: a person who uses a product, example: "The user likes the app."}
+  - {term: remote, meaning: working from home or far away, example: "I work remote."}
+  - {term: laptop, meaning: a small computer you can carry, example: "My laptop is new."}
+  - {term: work, meaning: to do a job, example: "I work in a team."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 970
+    content:
+      questions:
+        - {prompt: "Which word means a group of people who work together?", options: [team, project, company], answer: 0}
+        - {prompt: "Which word means instructions a computer reads?", options: [code, tool, laptop], answer: 0}
+        - {prompt: "Which word means a small computer you can carry?", options: [laptop, computer, user], answer: 0}
+        - {prompt: "Which word means working from home?", options: [remote, office, manager], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 970
+    content:
+      questions:
+        - {prompt: "I ___ a software engineer.", options: [am, is, are], answer: 0, explain: "'Am' is for I."}
+        - {prompt: "She ___ with a team.", options: [work, works, working], answer: 1, explain: "She takes -s."}
+        - {prompt: "They ___ code every day.", options: [write, writes, writing], answer: 0, explain: "They takes the base verb."}
+        - {prompt: "He ___ on a computer.", options: [work, works, working], answer: 1, explain: "He takes -s."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 980
+    content:
+      questions:
+        - {prompt: "___ you work in an office?", options: [Do, Does, Are], answer: 0, explain: "Questions with you use 'do'."}
+        - {prompt: "___ she work remote?", options: [Do, Does, Is], answer: 1, explain: "Questions with she use 'does'."}
+        - {prompt: "He ___ not use a laptop.", options: [do, does, is], answer: 1, explain: "Negatives with he use 'does not'."}
+        - {prompt: "They ___ not write code.", options: [do, does, are], answer: 0, explain: "Negatives with they use 'do not'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 960
+    content:
+      script: "I am a software engineer. I work with a team. We make a big project. I write code on my computer. My office is near my home."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What is the person's job?", options: ["Software engineer", "Nurse", "Teacher"], answer: 0}
+        - {prompt: "What does the team make?", options: ["A big project", "A hospital", "A school"], answer: 0}
+        - {prompt: "Where is the office?", options: ["Near his home", "Far away", "At home"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 980
+    content:
+      script: "Do you work remote? Yes, I do. What do you use? I use a laptop and a computer. Is your team big? No, it is small."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Does the person work remote?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "What does the person use?", options: ["A laptop and a computer", "A phone", "A tool"], answer: 0}
+        - {prompt: "Is the team big?", options: ["No, it is small", "Yes, it is big"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 970
+    content:
+      passage: "Tom is a software engineer. He works in a company. He writes code with his team. His manager is kind. The users like the app. Tom works remote on Monday and Friday."
+      questions:
+        - {prompt: "Where does Tom work?", options: ["In a company", "In a hospital", "In a school"], answer: 0}
+        - {prompt: "Who is kind?", options: ["His manager", "The users", "His team"], answer: 0}
+        - {prompt: "When does Tom work remote?", options: ["Monday and Friday", "Saturday", "Every day"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 990
+    content:
+      prompt: "Write 4 sentences about your job. Say what you do, where you work, and who you work with."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "I am a software engineer. I work in a company. I write code with my team. My office is near my home."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 960
+    content:
+      mode: shadow
+      lines:
+        - "I am a software engineer."
+        - "I work with a team."
+        - "I write code every day."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 990
+    content:
+      mode: answer
+      questions: ["What is your job?", "Where do you work?", "Do you work remote?"]
+      expected_keywords: [job, office, remote]

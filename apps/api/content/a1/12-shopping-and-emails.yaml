@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 12
+  position: 12
+  track: null
+  title: Shopping and Simple Emails
+
+vocab:
+  - {term: money, meaning: coins and notes you use to buy, example: "I need some money."}
+  - {term: price, meaning: how much something costs, example: "What is the price?"}
+  - {term: cheap, meaning: not expensive, example: "This book is cheap."}
+  - {term: expensive, meaning: costing a lot of money, example: "The computer is expensive."}
+  - {term: buy, meaning: to get something with money, example: "I want to buy bread."}
+  - {term: pay, meaning: to give money for something, example: "She pays for the food."}
+  - {term: bag, meaning: something you carry things in, example: "I need a bag, please."}
+  - {term: size, meaning: how big or small something is, example: "What size is this shirt?"}
+  - {term: shirt, meaning: a piece of clothing for the top of the body, example: "He buys a blue shirt."}
+  - {term: shoes, meaning: things you wear on your feet, example: "These shoes are cheap."}
+  - {term: email, meaning: a message on a computer, example: "I send an email."}
+  - {term: subject, meaning: the title of an email, example: "The subject is 'Hello'."}
+  - {term: dear, meaning: a polite word at the start of a message, example: "Dear Ana, how are you?"}
+  - {term: regards, meaning: a polite word at the end of a message, example: "Best regards, Tom."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 950
+    content:
+      questions:
+        - {prompt: "Which word means how much something costs?", options: [price, money, size], answer: 0}
+        - {prompt: "Which word means not expensive?", options: [cheap, expensive, price], answer: 0}
+        - {prompt: "Which word means a message on a computer?", options: [email, subject, bag], answer: 0}
+        - {prompt: "Which word means a polite start of a message?", options: [dear, regards, size], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 950
+    content:
+      questions:
+        - {prompt: "How ___ is this shirt?", options: [much, many, more], answer: 0, explain: "'How much' asks about price."}
+        - {prompt: "It ___ 20 dollars.", options: [cost, costs, costing], answer: 1, explain: "It takes -s."}
+        - {prompt: "I want ___ buy bread.", options: [to, for, at], answer: 0, explain: "The phrase is 'want to buy'."}
+        - {prompt: "She ___ for the food.", options: [pay, pays, paying], answer: 1, explain: "She takes -s."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 960
+    content:
+      questions:
+        - {prompt: "Dear Ana, ___ are you?", options: [how, what, where], answer: 0, explain: "Emails open with 'Dear <name>,' then ask 'how are you?'."}
+        - {prompt: "Best ___ ,", options: [regards, dear, subject], answer: 0, explain: "Emails end with 'Best regards'."}
+        - {prompt: "The ___ is 'Hello'.", options: [subject, email, price], answer: 0, explain: "The title of an email is the subject."}
+        - {prompt: "I send an ___ every day.", options: [email, bag, shirt], answer: 0, explain: "You send an email."}
+
+  - type: listening
+    skill: listening
+    difficulty: 940
+    content:
+      script: "Can I help you? Yes, how much is this shirt? It is 20 dollars. That is expensive. I want a cheap one. This one is 10 dollars. OK, I buy this one."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "How much is the first shirt?", options: ["20 dollars", "10 dollars", "30 dollars"], answer: 0}
+        - {prompt: "What does the person want?", options: ["A cheap one", "An expensive one", "A big one"], answer: 0}
+        - {prompt: "How much is the second shirt?", options: ["10 dollars", "20 dollars", "15 dollars"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 960
+    content:
+      script: "Dear Ana, how are you? I am well. I went to the shop and bought a blue shirt. The price was 15 dollars. Best regards, Tom."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Who is the email to?", options: [Ana, Tom, Maria], answer: 0}
+        - {prompt: "What did Tom buy?", options: ["A blue shirt", "A bag", "Shoes"], answer: 0}
+        - {prompt: "What was the price?", options: ["15 dollars", "20 dollars", "10 dollars"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 950
+    content:
+      passage: "Maria went shopping on Saturday. She wanted a new bag. The first bag was expensive. The second bag was cheap. She paid 15 dollars and went home."
+      questions:
+        - {prompt: "When did Maria go shopping?", options: ["On Saturday", "On Sunday", "Last week"], answer: 0}
+        - {prompt: "What did she want?", options: ["A new bag", "A shirt", "Shoes"], answer: 0}
+        - {prompt: "How much did she pay?", options: ["15 dollars", "20 dollars", "10 dollars"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 970
+    content:
+      prompt: "Write a short email to a friend. Start with 'Dear ...', say what you bought, and end with 'Best regards'."
+      min_words: 25
+      rubric: [task, grammar, vocabulary, format]
+      model_answer: "Dear Ana, how are you? I went to the shop and bought a blue shirt. The price was 15 dollars. See you soon. Best regards, Tom."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 940
+    content:
+      mode: shadow
+      lines:
+        - "How much is this shirt?"
+        - "It is 20 dollars."
+        - "That is expensive."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 970
+    content:
+      mode: answer
+      questions: ["How much is this?", "Do you want a bag?", "Where do you buy shoes?"]
+      expected_keywords: [much, buy, shop]

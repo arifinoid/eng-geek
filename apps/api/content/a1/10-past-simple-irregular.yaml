@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 10
+  position: 10
+  track: null
+  title: Past Simple (Irregular)
+
+vocab:
+  - {term: went, meaning: the past of "go", example: "I went to the shop."}
+  - {term: had, meaning: the past of "have", example: "She had breakfast at seven."}
+  - {term: saw, meaning: the past of "see", example: "We saw a film."}
+  - {term: did, meaning: the past of "do", example: "He did his homework."}
+  - {term: ate, meaning: the past of "eat", example: "They ate rice."}
+  - {term: drank, meaning: the past of "drink", example: "I drank water."}
+  - {term: bought, meaning: the past of "buy", example: "She bought bread."}
+  - {term: took, meaning: the past of "take", example: "He took a bus."}
+  - {term: made, meaning: the past of "make", example: "We made a cake."}
+  - {term: trip, meaning: a short journey, example: "We went on a trip."}
+  - {term: train, meaning: a vehicle on rails, example: "We took a train."}
+  - {term: bus, meaning: a big car for many people, example: "He took a bus."}
+  - {term: present, meaning: a thing you give someone, example: "I bought a present."}
+  - {term: birthday, meaning: the day you were born, example: "Her birthday is in June."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 930
+    content:
+      questions:
+        - {prompt: "Which word is the past of 'go'?", options: [went, goes, gone], answer: 0}
+        - {prompt: "Which word is the past of 'see'?", options: [saw, seen, sees], answer: 0}
+        - {prompt: "Which word is the past of 'eat'?", options: [ate, eaten, eats], answer: 0}
+        - {prompt: "Which word means a short journey?", options: [trip, train, bus], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 930
+    content:
+      questions:
+        - {prompt: "I ___ to the shop yesterday.", options: [go, went, goes], answer: 1, explain: "'Go' is 'went' in the past."}
+        - {prompt: "She ___ a film last night.", options: [see, saw, seen], answer: 1, explain: "'See' is 'saw' in the past."}
+        - {prompt: "They ___ rice for lunch.", options: [eat, ate, eaten], answer: 1, explain: "'Eat' is 'ate' in the past."}
+        - {prompt: "He ___ a bus to work.", options: [take, took, taken], answer: 1, explain: "'Take' is 'took' in the past."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 940
+    content:
+      questions:
+        - {prompt: "I ___ not go to school.", options: [did, does, do], answer: 0, explain: "Past negatives use 'did not'."}
+        - {prompt: "___ you see the film?", options: [Did, Does, Do], answer: 0, explain: "Past questions use 'did'."}
+        - {prompt: "She ___ not eat meat.", options: [did, does, is], answer: 0, explain: "Past negatives use 'did not'."}
+        - {prompt: "___ they take a train?", options: [Did, Does, Are], answer: 0, explain: "Past questions use 'did'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 920
+    content:
+      script: "Last weekend I went on a trip. I took a train. I saw a big lake. I ate fish and drank tea. I bought a present for my mother."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What did he do last weekend?", options: ["Went on a trip", "Went to school", "Went to work"], answer: 0}
+        - {prompt: "What did he take?", options: ["A train", "A bus", "A car"], answer: 0}
+        - {prompt: "What did he buy?", options: ["A present", "A book", "A cake"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 940
+    content:
+      script: "Did you see Ana yesterday? No, I didn't. I saw her last week. Did she go to the party? Yes, she did."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Did the person see Ana yesterday?", options: ["No", "Yes"], answer: 0}
+        - {prompt: "When did the person see Ana?", options: ["Last week", "Yesterday", "Last month"], answer: 0}
+        - {prompt: "Did Ana go to the party?", options: ["Yes", "No"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 930
+    content:
+      passage: "It was Tom's birthday last Sunday. He had a small party. His friends came and gave him presents. They ate cake and drank juice. Tom saw his uncle and aunt. Everyone had a good time."
+      questions:
+        - {prompt: "Whose birthday was it?", options: ["Tom's", "Ana's", "His uncle's"], answer: 0}
+        - {prompt: "What did the friends give Tom?", options: ["Presents", "Cake", "Juice"], answer: 0}
+        - {prompt: "What did they drink?", options: ["Juice", "Tea", "Water"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 950
+    content:
+      prompt: "Write 4 sentences about a trip. Say where you went, what you saw, ate, and bought."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "I went on a trip last weekend. I saw a big lake. I ate fish and drank tea. I bought a present for my mother."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 920
+    content:
+      mode: shadow
+      lines:
+        - "I went to the shop."
+        - "She saw a film."
+        - "Did you eat rice?"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 950
+    content:
+      mode: answer
+      questions: ["Where did you go last weekend?", "What did you see?", "What did you eat yesterday?"]
+      expected_keywords: [went, saw, ate]

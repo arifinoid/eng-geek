@@ -10,6 +10,7 @@ import {
   createAssessment,
   createAttempt,
   createSrsReview,
+  createWritingSubmission,
   getActivity,
   getDashboard,
   getGate,
@@ -197,6 +198,33 @@ export function useCreateAssessment(): UseMutationResult<
         levelCode: input.levelCode,
         kind: input.kind,
         scores: input.scores,
+      });
+      if (response.status !== 201) throw new Error(`request failed (${response.status})`);
+      return response.data;
+    },
+  });
+}
+
+/** Input for submitting a writing answer for AI feedback. */
+export type SubmitWritingInput = {
+  profileId: number;
+  activityId: number;
+  text: string;
+  durationSec: number;
+};
+
+export function useSubmitWriting(): UseMutationResult<
+  Attempt,
+  Error,
+  SubmitWritingInput
+> {
+  return useMutation({
+    mutationFn: async (input: SubmitWritingInput) => {
+      const response = await createWritingSubmission({
+        profileId: input.profileId,
+        activityId: input.activityId,
+        text: input.text,
+        durationSec: input.durationSec,
       });
       if (response.status !== 201) throw new Error(`request failed (${response.status})`);
       return response.data;

@@ -66,6 +66,7 @@ sudah memberi nilai di minggu pertama.
 - [x] Gate A1->A2 + checkpoint/placement: `GET /api/v1/profiles/{id}/gate`, `POST /api/v1/assessments`, `GET /api/v1/profiles/{id}/assessments` + halaman `/levels` (checklist, form skor manual, riwayat).
 - [x] Daily plan + SRS review: `GET /api/v1/profiles/{id}/plan`, `POST /api/v1/srs-reviews` + halaman `/today` (review kartu, aktivitas yang disarankan).
 - [x] `apps/api/cmd/tts` (OpenAI TTS, audio content-addressed di `apps/web/public/audio/`).
+- [x] Writing feedback AI: `POST /api/v1/writing-submissions` (Anthropic, attempt + rating satu transaksi) + UI writing (textarea, skor, kriteria, ringkasan).
 - [ ] River + integrasi AI.
 - [ ] Konten A1 lengkap (unit 1, 3-16 + 2 checkpoint set + placement).
 

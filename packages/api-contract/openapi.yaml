@@ -12,6 +12,7 @@ tags:
   - name: assessments
   - name: progress
   - name: srs
+  - name: writing
 paths:
   /profiles:
     get:
@@ -287,6 +288,38 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
+  /writing-submissions:
+    post:
+      operationId: createWritingSubmission
+      tags: [writing]
+      summary: Submit a writing answer for AI feedback
+      description: >
+        Validates the answer against the activity's minimum length, grades it
+        with the AI provider, then records the attempt and its rating change in
+        one transaction. Returns 503 when no feedback provider is configured.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WritingSubmissionRequest"
+      responses:
+        "201":
+          description: The recorded attempt with its feedback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Attempt"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          description: Feedback provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /srs-reviews:
     post:
       operationId: createSrsReview
@@ -457,6 +490,21 @@ components:
         - rating_after
         - rating_delta
         - created_at
+    WritingSubmissionRequest:
+      type: object
+      properties:
+        profileId:
+          type: integer
+          format: int64
+        activityId:
+          type: integer
+          format: int64
+        text:
+          type: string
+        durationSec:
+          type: integer
+          minimum: 0
+      required: [profileId, activityId, text]
     SkillRating:
       type: object
       properties:

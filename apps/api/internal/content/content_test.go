@@ -1,6 +1,8 @@
 package content
 
 import (
+	"bytes"
+	"encoding/json"
 	"testing"
 )
 
@@ -123,5 +125,29 @@ func TestActivityContentJSON(t *testing.T) {
 	}
 	if len(raw) == 0 {
 		t.Fatal("expected non-empty JSON")
+	}
+}
+
+func TestActivityContentJSONRoundTrip(t *testing.T) {
+	units, err := LoadUnits("../../content/a1")
+	if err != nil {
+		t.Fatalf("LoadUnits: %v", err)
+	}
+	for _, activity := range units[0].Activities {
+		raw, err := activity.Content.JSON()
+		if err != nil {
+			t.Fatalf("%s JSON: %v", activity.Type, err)
+		}
+		var back ActivityContent
+		if err := json.Unmarshal(raw, &back); err != nil {
+			t.Fatalf("%s unmarshal: %v", activity.Type, err)
+		}
+		again, err := back.JSON()
+		if err != nil {
+			t.Fatalf("%s re-encode: %v", activity.Type, err)
+		}
+		if !bytes.Equal(raw, again) {
+			t.Fatalf("%s content changed on round trip:\n%s\n%s", activity.Type, raw, again)
+		}
 	}
 }

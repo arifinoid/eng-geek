@@ -183,6 +183,67 @@ type Question struct {
 	Explain *string  `yaml:"explain" json:"explain,omitempty"`
 }
 
+// UnmarshalJSON reads the stored JSONB content, splitting the polymorphic
+// `questions` key into structured questions or plain speaking prompts. It is the
+// inverse of MarshalJSON and is used when a stored activity is read back.
+func (c *ActivityContent) UnmarshalJSON(data []byte) error {
+	var raw struct {
+		Items            []Vocab         `json:"items"`
+		Questions        json.RawMessage `json:"questions"`
+		Passage          *string         `json:"passage"`
+		Script           *string         `json:"script"`
+		Audio            *string         `json:"audio"`
+		Prompt           *string         `json:"prompt"`
+		MinWords         *int            `json:"min_words"`
+		Rubric           []string        `json:"rubric"`
+		ModelAnswer      *string         `json:"model_answer"`
+		Mode             *string         `json:"mode"`
+		Lines            []string        `json:"lines"`
+		ExpectedKeywords []string        `json:"expected_keywords"`
+	}
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+
+	c.Items = raw.Items
+	c.Passage = raw.Passage
+	c.Script = raw.Script
+	c.Audio = raw.Audio
+	c.Prompt = raw.Prompt
+	c.MinWords = raw.MinWords
+	c.Rubric = raw.Rubric
+	c.ModelAnswer = raw.ModelAnswer
+	c.Mode = raw.Mode
+	c.Lines = raw.Lines
+	c.ExpectedKeywords = raw.ExpectedKeywords
+	c.Questions = nil
+	c.Prompts = nil
+
+	if len(raw.Questions) == 0 || string(raw.Questions) == "null" {
+		return nil
+	}
+	var items []any
+	if err := json.Unmarshal(raw.Questions, &items); err != nil {
+		return err
+	}
+	if len(items) > 0 {
+		if _, ok := items[0].(string); ok {
+			var prompts []string
+			if err := json.Unmarshal(raw.Questions, &prompts); err != nil {
+				return err
+			}
+			c.Prompts = prompts
+			return nil
+		}
+	}
+	var questions []Question
+	if err := json.Unmarshal(raw.Questions, &questions); err != nil {
+		return err
+	}
+	c.Questions = questions
+	return nil
+}
+
 // JSON encodes the activity content for the JSONB column.
 func (c ActivityContent) JSON() ([]byte, error) {
 	return json.Marshal(c)

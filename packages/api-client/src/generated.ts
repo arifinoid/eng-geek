@@ -33,6 +33,7 @@ import type {
   BadRequestResponse,
   CreateAssessmentResponse,
   Dashboard,
+  Error,
   Gate,
   GetDashboardParams,
   GetGateParams,
@@ -44,7 +45,8 @@ import type {
   Profile,
   SrsCard,
   SrsReviewRequest,
-  Unit
+  Unit,
+  WritingSubmissionRequest
 } from './generated.schemas';
 
 
@@ -1512,6 +1514,118 @@ export const useCreateAttempt = <TError = BadRequestResponse | NotFoundResponse,
         TContext
       > => {
       return useMutation(getCreateAttemptMutationOptions(options), queryClient);
+    }
+
+export type createWritingSubmissionResponse201 = {
+  data: Attempt
+  status: 201
+}
+
+export type createWritingSubmissionResponse400 = {
+  data: BadRequestResponse
+  status: 400
+}
+
+export type createWritingSubmissionResponse404 = {
+  data: NotFoundResponse
+  status: 404
+}
+
+export type createWritingSubmissionResponse503 = {
+  data: Error
+  status: 503
+}
+
+export type createWritingSubmissionResponseSuccess = (createWritingSubmissionResponse201) & {
+  headers: Headers;
+};
+export type createWritingSubmissionResponseError = (createWritingSubmissionResponse400 | createWritingSubmissionResponse404 | createWritingSubmissionResponse503) & {
+  headers: Headers;
+};
+
+export type createWritingSubmissionResponse = (createWritingSubmissionResponseSuccess | createWritingSubmissionResponseError)
+
+export const getCreateWritingSubmissionUrl = () => {
+
+
+
+
+  return `/api/v1/writing-submissions`
+}
+
+/**
+ * Validates the answer against the activity's minimum length, grades it with the AI provider, then records the attempt and its rating change in one transaction. Returns 503 when no feedback provider is configured.
+ * @summary Submit a writing answer for AI feedback
+ */
+export const createWritingSubmission = async (writingSubmissionRequest: WritingSubmissionRequest, options?: RequestInit): Promise<createWritingSubmissionResponse> => {
+
+  const res = await fetch(getCreateWritingSubmissionUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(writingSubmissionRequest)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createWritingSubmissionResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createWritingSubmissionResponse
+}
+
+
+
+
+
+export const getCreateWritingSubmissionMutationKey = () => ['createWritingSubmission'] as const;
+
+export const getCreateWritingSubmissionMutationOptions = <TError = BadRequestResponse | NotFoundResponse | Error,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWritingSubmission>>, TError,CreateWritingSubmissionMutationVariables, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof createWritingSubmission>>, TError,CreateWritingSubmissionMutationVariables, TContext> => {
+
+const mutationKey = getCreateWritingSubmissionMutationKey();
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createWritingSubmission>>, CreateWritingSubmissionMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createWritingSubmission(data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateWritingSubmissionMutationResult = NonNullable<Awaited<ReturnType<typeof createWritingSubmission>>>
+    export type CreateWritingSubmissionMutationBody = WritingSubmissionRequest
+    export type CreateWritingSubmissionMutationError = BadRequestResponse | NotFoundResponse | Error
+    export type CreateWritingSubmissionMutationVariables = {data: WritingSubmissionRequest}
+
+    /**
+ * Validates the answer against the activity's minimum length, grades it with the AI provider, then records the attempt and its rating change in one transaction. Returns 503 when no feedback provider is configured.
+ * @summary Submit a writing answer for AI feedback
+ */
+export const useCreateWritingSubmission = <TError = BadRequestResponse | NotFoundResponse | Error,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWritingSubmission>>, TError,CreateWritingSubmissionMutationVariables, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createWritingSubmission>>,
+        TError,
+        CreateWritingSubmissionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateWritingSubmissionMutationOptions(options), queryClient);
     }
 
 export type createSrsReviewResponse201 = {

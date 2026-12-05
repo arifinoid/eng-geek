@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 16
+  position: 16
+  track: null
+  title: Review 2 and Checkpoint
+
+vocab:
+  - {term: review, meaning: to look at something again, example: "We review all of A1 today."}
+  - {term: checkpoint, meaning: a test that shows your level, example: "The checkpoint is on Friday."}
+  - {term: level, meaning: a stage of learning, example: "My level is A1."}
+  - {term: pass, meaning: to meet the required score, example: "I want to pass the test."}
+  - {term: score, meaning: the number of points you get, example: "My score is 80 percent."}
+  - {term: progress, meaning: how much you improve, example: "My progress is good."}
+  - {term: skill, meaning: an ability like reading or speaking, example: "Reading is a skill."}
+  - {term: goal, meaning: something you want to reach, example: "My goal is B2."}
+  - {term: next, meaning: coming after this one, example: "The next level is A2."}
+  - {term: finish, meaning: to complete, example: "I finish A1 today."}
+  - {term: start, meaning: to begin, example: "We start A2 next month."}
+  - {term: ready, meaning: prepared, example: "I am ready for the test."}
+  - {term: congratulations, meaning: words for a success, example: "Congratulations! You pass."}
+  - {term: keep, meaning: to continue, example: "Keep studying English."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 990
+    content:
+      questions:
+        - {prompt: "Which word means a test that shows your level?", options: [checkpoint, level, score], answer: 0}
+        - {prompt: "Which word means the number of points you get?", options: [score, goal, skill], answer: 0}
+        - {prompt: "Which word means how much you improve?", options: [progress, level, next], answer: 0}
+        - {prompt: "Which word means something you want to reach?", options: [goal, score, checkpoint], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 990
+    content:
+      questions:
+        - {prompt: "She ___ English every day.", options: [study, studies, studying], answer: 1, explain: "She takes -s."}
+        - {prompt: "They ___ to the shop yesterday.", options: [go, went, gone], answer: 1, explain: "'Go' is 'went' in the past."}
+        - {prompt: "I ___ not swim.", options: [can, cans, canning], answer: 0, explain: "'Can' does not change form."}
+        - {prompt: "There ___ two books on the table.", options: [is, are, be], answer: 1, explain: "Plural things take 'are'."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 1000
+    content:
+      questions:
+        - {prompt: "___ you like coffee?", options: [Do, Does, Are], answer: 0, explain: "Questions with you use 'do'."}
+        - {prompt: "___ she work in a hospital?", options: [Do, Does, Is], answer: 1, explain: "Questions with she use 'does'."}
+        - {prompt: "He ___ not eat meat.", options: [do, does, is], answer: 1, explain: "Negatives with he use 'does not'."}
+        - {prompt: "___ is the bank?", options: [Where, When, Who], answer: 0, explain: "A place question uses 'where'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 980
+    content:
+      script: "This is the A1 checkpoint. You need 80 percent. You need all four skills. Your score is 80 percent. Congratulations! You pass. The next level is A2."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What do you need for the checkpoint?", options: ["80 percent", "70 percent", "90 percent"], answer: 0}
+        - {prompt: "What is the person's score?", options: ["80 percent", "70 percent", "90 percent"], answer: 0}
+        - {prompt: "What is the next level?", options: [A2, B1, A1], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 1000
+    content:
+      script: "What is your goal? My goal is B2. What is your level now? My level is A1. Are you ready for the test? Yes, I am ready."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "What is the person's goal?", options: [B2, A2, B1], answer: 0}
+        - {prompt: "What is the person's level now?", options: [A1, A2, B1], answer: 0}
+        - {prompt: "Is the person ready?", options: ["Yes", "No"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 990
+    content:
+      passage: "Ana finishes A1 today. Her score is 85 percent. Her progress is good. She passes the checkpoint. The next level is A2. She starts A2 next month."
+      questions:
+        - {prompt: "What is Ana's score?", options: ["85 percent", "80 percent", "70 percent"], answer: 0}
+        - {prompt: "Does she pass the checkpoint?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "When does she start A2?", options: ["Next month", "Today", "Next week"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 1010
+    content:
+      prompt: "Write 4 sentences about your English goal. Say your level now, your goal, and what you want to improve."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "My level is A1. My goal is B2. I want to improve my speaking. I study English every day."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 980
+    content:
+      mode: shadow
+      lines:
+        - "My level is A1."
+        - "My goal is B2."
+        - "I am ready for the test."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 1010
+    content:
+      mode: answer
+      questions: ["What is your level?", "What is your goal?", "Are you ready for the checkpoint?"]
+      expected_keywords: [level, goal, ready]

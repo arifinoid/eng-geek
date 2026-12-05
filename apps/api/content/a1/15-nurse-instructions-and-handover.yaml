@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 15
+  position: 15
+  track: nurse
+  title: Simple Instructions and Handover
+
+vocab:
+  - {term: bed, meaning: the place where you sleep, example: "Please stay in bed."}
+  - {term: water, meaning: a clear drink with no taste, example: "Drink some water."}
+  - {term: temperature, meaning: how hot or cold the body is, example: "Your temperature is normal."}
+  - {term: breathe, meaning: to take air into your body, example: "Breathe slowly."}
+  - {term: sit down, meaning: to take a seat, example: "Sit down, please."}
+  - {term: stand up, meaning: to get up from a seat, example: "Stand up, please."}
+  - {term: wait, meaning: to stay until something happens, example: "Wait here, please."}
+  - {term: blood, meaning: the red liquid in your body, example: "We check your blood."}
+  - {term: ward, meaning: a room in a hospital with many beds, example: "The ward is quiet."}
+  - {term: bag, meaning: something you carry things in, example: "Is this your bag?"}
+  - {term: call, meaning: to ask someone to come, example: "I will call the doctor."}
+  - {term: check, meaning: to look at something carefully, example: "Let me check your arm."}
+  - {term: better, meaning: less sick, example: "You are better today."}
+  - {term: same, meaning: not different, example: "The same medicine, please."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 980
+    content:
+      questions:
+        - {prompt: "Which word means the place where you sleep?", options: [bed, ward, bag], answer: 0}
+        - {prompt: "Which word means to take air into your body?", options: [breathe, wait, call], answer: 0}
+        - {prompt: "Which word means less sick?", options: [better, same, blood], answer: 0}
+        - {prompt: "Which word means to ask someone to come?", options: [call, check, sit], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 980
+    content:
+      questions:
+        - {prompt: "Please stay ___ bed.", options: [in, on, at], answer: 0, explain: "The phrase is 'stay in bed'."}
+        - {prompt: "Drink ___ water.", options: [some, a, an], answer: 0, explain: "Water is uncountable, so use 'some'."}
+        - {prompt: "___ down, please.", options: [Sit, Sitting, Sits], answer: 0, explain: "Instructions use the base verb."}
+        - {prompt: "Wait ___ please.", options: [here, there, to here], answer: 0, explain: "The phrase is 'wait here'."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 990
+    content:
+      questions:
+        - {prompt: "Your temperature ___ normal.", options: [is, are, be], answer: 0, explain: "Temperature is singular, so 'is'."}
+        - {prompt: "I ___ call the doctor.", options: [will, am, do], answer: 0, explain: "'Will' talks about the future."}
+        - {prompt: "Let me ___ your arm.", options: [check, checks, checking], answer: 0, explain: "'Let me' takes the base verb."}
+        - {prompt: "The patient is ___ today.", options: [better, best, well], answer: 0, explain: "'Better' means less sick."}
+
+  - type: listening
+    skill: listening
+    difficulty: 970
+    content:
+      script: "Good morning. How are you today? Your temperature is normal. Drink some water. Stay in bed. I will call the doctor."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What is the patient's temperature?", options: ["Normal", "High", "Low"], answer: 0}
+        - {prompt: "What does the nurse ask the patient to drink?", options: ["Water", "Tea", "Milk"], answer: 0}
+        - {prompt: "What will the nurse do?", options: ["Call the doctor", "Check the blood", "Give medicine"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 990
+    content:
+      script: "Sit down, please. Breathe slowly. Does it hurt here? Yes, a little. I will check your blood. You are better today."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "What does the nurse ask the patient to do first?", options: ["Sit down", "Stand up", "Wait"], answer: 0}
+        - {prompt: "What will the nurse check?", options: ["Your blood", "Your arm", "Your temperature"], answer: 0}
+        - {prompt: "Is the patient better?", options: ["Yes", "No"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 980
+    content:
+      passage: "The patient is in the ward. The nurse says: Sit down, please. Drink some water. Breathe slowly. Your temperature is normal. You are better today."
+      questions:
+        - {prompt: "Where is the patient?", options: ["In the ward", "In bed", "At home"], answer: 0}
+        - {prompt: "What is the patient's temperature?", options: ["Normal", "High", "Low"], answer: 0}
+        - {prompt: "How is the patient today?", options: ["Better", "Worse", "The same"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 1000
+    content:
+      prompt: "Write 4 sentences of handover. Say the patient's temperature, what they need, and how they are today."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "The patient is in the ward. Her temperature is normal. She drinks some water. She is better today."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 970
+    content:
+      mode: shadow
+      lines:
+        - "Sit down, please."
+        - "Drink some water."
+        - "Breathe slowly."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 1000
+    content:
+      mode: answer
+      questions: ["How is the patient today?", "What is the patient's temperature?", "Does it hurt here?"]
+      expected_keywords: [better, normal, hurt]

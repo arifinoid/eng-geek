@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 5
+  position: 5
+  track: null
+  title: Daily Routine
+
+vocab:
+  - {term: get up, meaning: to leave your bed, example: "I get up at six."}
+  - {term: have breakfast, meaning: to eat in the morning, example: "She has breakfast at seven."}
+  - {term: brush, meaning: to clean your teeth, example: "He brushes his teeth twice a day."}
+  - {term: shower, meaning: to wash your body, example: "I take a shower in the morning."}
+  - {term: dress, meaning: to put on clothes, example: "She dresses quickly."}
+  - {term: leave, meaning: to go away from a place, example: "I leave home at seven thirty."}
+  - {term: arrive, meaning: to come to a place, example: "He arrives at work at eight."}
+  - {term: finish, meaning: to stop work, example: "She finishes at five."}
+  - {term: cook, meaning: to make food, example: "We cook dinner at six."}
+  - {term: clean, meaning: to make a place tidy, example: "I clean the kitchen."}
+  - {term: shop, meaning: to buy things, example: "They shop on Saturday."}
+  - {term: relax, meaning: to rest, example: "He relaxes in the evening."}
+  - {term: go to bed, meaning: to get into bed to sleep, example: "I go to bed at ten."}
+  - {term: always, meaning: on every occasion, example: "I always drink water."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 880
+    content:
+      questions:
+        - {prompt: "Which phrase means to leave your bed?", options: [get up, go to bed, dress], answer: 0}
+        - {prompt: "Which word means to make food?", options: [clean, cook, shop], answer: 1}
+        - {prompt: "Which phrase means to get into bed?", options: [get up, go to bed, leave], answer: 1}
+        - {prompt: "Which word means on every occasion?", options: [always, relax, arrive], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 880
+    content:
+      questions:
+        - {prompt: "I ___ at six o'clock.", options: [get up, gets up, getting up], answer: 0, explain: "I takes the base verb."}
+        - {prompt: "She ___ breakfast at seven.", options: [have, has, having], answer: 1, explain: "She takes 'has'."}
+        - {prompt: "He ___ his teeth twice a day.", options: [brush, brushes, brushing], answer: 1, explain: "He takes -es after brush."}
+        - {prompt: "They ___ home at seven thirty.", options: [leave, leaves, leaving], answer: 0, explain: "They takes the base verb."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 890
+    content:
+      questions:
+        - {prompt: "I ___ always drink water.", options: [am, do, does], answer: 1, explain: "'I do' is the emphatic present."}
+        - {prompt: "She ___ not cook on Monday.", options: [do, does, is], answer: 1, explain: "Negatives with she use 'does not'."}
+        - {prompt: "___ you arrive early?", options: [Do, Does, Are], answer: 0, explain: "Questions with you use 'do'."}
+        - {prompt: "We ___ not shop on Sunday.", options: [do, does, are], answer: 0, explain: "Negatives with we use 'do not'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 870
+    content:
+      script: "Ana gets up at six. She has breakfast at seven. She leaves home at seven thirty. She arrives at work at eight."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What time does Ana get up?", options: ["Six", "Seven", "Eight"], answer: 0}
+        - {prompt: "What time does she have breakfast?", options: ["Seven", "Six", "Seven thirty"], answer: 0}
+        - {prompt: "What time does she arrive at work?", options: ["Eight", "Seven thirty", "Nine"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 890
+    content:
+      script: "Tom cooks dinner at six. He cleans the kitchen after dinner. He relaxes in the evening. He goes to bed at ten."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "What time does Tom cook dinner?", options: ["Six", "Seven", "Ten"], answer: 0}
+        - {prompt: "What does he do after dinner?", options: ["He cleans the kitchen", "He goes to bed", "He shops"], answer: 0}
+        - {prompt: "What time does he go to bed?", options: ["Ten", "Six", "Nine"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 880
+    content:
+      passage: "Maria has a busy day. She gets up at five thirty. She has breakfast at six. She leaves home at seven. She finishes work at four. She cooks dinner at six and relaxes at eight."
+      questions:
+        - {prompt: "What time does Maria get up?", options: ["Five thirty", "Six", "Seven"], answer: 0}
+        - {prompt: "What time does she finish work?", options: ["Four", "Six", "Eight"], answer: 0}
+        - {prompt: "What does she do at eight?", options: ["She relaxes", "She cooks", "She sleeps"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 900
+    content:
+      prompt: "Write 5 sentences about your daily routine. Say what time you get up, have breakfast, work or study, and go to bed."
+      min_words: 25
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "I get up at six o'clock. I have breakfast at six thirty. I study at seven. I finish at twelve. I go to bed at ten."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 870
+    content:
+      mode: shadow
+      lines:
+        - "I get up at six."
+        - "She has breakfast at seven."
+        - "We go to bed at ten."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 900
+    content:
+      mode: answer
+      questions: ["What time do you get up?", "What time do you have breakfast?", "What time do you go to bed?"]
+      expected_keywords: [get, breakfast, bed]

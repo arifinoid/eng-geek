@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 13
+  position: 13
+  track: null
+  title: Review 1 and Mistake Clinic
+
+vocab:
+  - {term: review, meaning: to look at something again, example: "We review the units today."}
+  - {term: mistake, meaning: something that is not correct, example: "I made a mistake."}
+  - {term: correct, meaning: right, example: "Your answer is correct."}
+  - {term: wrong, meaning: not correct, example: "This word is wrong."}
+  - {term: again, meaning: one more time, example: "Say it again, please."}
+  - {term: remember, meaning: to keep something in your mind, example: "I remember the word."}
+  - {term: forget, meaning: to not remember, example: "Do not forget the verb."}
+  - {term: practice, meaning: to do something many times to get better, example: "We practice English every day."}
+  - {term: test, meaning: questions that check what you know, example: "The test has 20 questions."}
+  - {term: answer, meaning: what you say or write, example: "Your answer is good."}
+  - {term: question, meaning: something you ask, example: "Read the question."}
+  - {term: learn, meaning: to get new knowledge, example: "I learn English."}
+  - {term: teach, meaning: to help someone learn, example: "She teaches English."}
+  - {term: improve, meaning: to get better, example: "My English improves every week."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 960
+    content:
+      questions:
+        - {prompt: "Which word means something that is not correct?", options: [mistake, correct, answer], answer: 0}
+        - {prompt: "Which word means to look at something again?", options: [review, forget, remember], answer: 0}
+        - {prompt: "Which word means right?", options: [correct, wrong, mistake], answer: 0}
+        - {prompt: "Which word means to get better?", options: [improve, practice, teach], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 960
+    content:
+      questions:
+        - {prompt: "She ___ English every day.", options: [study, studies, studying], answer: 1, explain: "She takes -s."}
+        - {prompt: "They ___ not work on Sunday.", options: [do, does, are], answer: 0, explain: "Negatives with they use 'do not'."}
+        - {prompt: "I ___ football yesterday.", options: [play, played, plays], answer: 1, explain: "Past simple regular verbs add -ed."}
+        - {prompt: "I ___ swim.", options: [can, cans, canning], answer: 0, explain: "'Can' does not change form."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 970
+    content:
+      questions:
+        - {prompt: "There ___ a book on the table.", options: [is, are, be], answer: 0, explain: "A singular thing takes 'is'."}
+        - {prompt: "The shop is ___ the bank.", options: [next to, next, near of], answer: 0, explain: "The phrase is 'next to'."}
+        - {prompt: "I want ___ buy a bag.", options: [to, for, at], answer: 0, explain: "The phrase is 'want to buy'."}
+        - {prompt: "How ___ is this shirt?", options: [much, many, more], answer: 0, explain: "'How much' asks about price."}
+
+  - type: listening
+    skill: listening
+    difficulty: 950
+    content:
+      script: "Let's review. What is the past of 'go'? Went. What is the past of 'eat'? Ate. Good. What is the past of 'watch'? Watched. Correct. Do not forget the -ed ending."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What is the past of 'go'?", options: [Went, Gone, Goed], answer: 0}
+        - {prompt: "What is the past of 'eat'?", options: [Ate, Eated, Eaten], answer: 0}
+        - {prompt: "What ending do regular past verbs add?", options: ["-ed", "-s", "-ing"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 970
+    content:
+      script: "Is this correct? No, it is wrong. The word is 'went', not 'goed'. Remember: go becomes went. Try again."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Is the answer correct?", options: ["No, it is wrong", "Yes, it is correct"], answer: 0}
+        - {prompt: "What is the correct word?", options: [Went, Goed, Gone], answer: 0}
+        - {prompt: "What does 'go' become in the past?", options: [Went, Goed, Gone], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 960
+    content:
+      passage: "Practice makes better. Ana practices English every day. She reviews her mistakes. She remembers the new words. Her English improves every week. She does not forget the -ed ending."
+      questions:
+        - {prompt: "What does Ana do every day?", options: ["Practices English", "Watches TV", "Plays games"], answer: 0}
+        - {prompt: "What does she review?", options: ["Her mistakes", "Her emails", "Her shopping"], answer: 0}
+        - {prompt: "What improves every week?", options: ["Her English", "Her job", "Her house"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 980
+    content:
+      prompt: "Write 4 sentences about learning English. Say what you review, what you practice, and what you want to improve."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "I review my mistakes every week. I practice English every day. I remember the new words. I want to improve my speaking."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 950
+    content:
+      mode: shadow
+      lines:
+        - "Let's review."
+        - "Your answer is correct."
+        - "Try again, please."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 980
+    content:
+      mode: answer
+      questions: ["What do you review every week?", "What is a mistake?", "What do you want to improve?"]
+      expected_keywords: [review, mistake, improve]

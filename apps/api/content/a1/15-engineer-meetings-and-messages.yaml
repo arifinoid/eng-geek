@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 15
+  position: 15
+  track: engineer
+  title: Meetings and Simple Messages
+
+vocab:
+  - {term: meeting, meaning: a time when people talk about work, example: "We have a meeting at nine."}
+  - {term: task, meaning: a piece of work to do, example: "My task is ready."}
+  - {term: deadline, meaning: the last day for a task, example: "The deadline is Friday."}
+  - {term: bug, meaning: a problem in code, example: "I fix a bug."}
+  - {term: fix, meaning: to make something work again, example: "She fixes the bug."}
+  - {term: update, meaning: new information, example: "Here is an update."}
+  - {term: message, meaning: a short note to a person, example: "I send a message."}
+  - {term: ready, meaning: prepared, example: "The project is ready."}
+  - {term: late, meaning: after the right time, example: "The meeting is late."}
+  - {term: question, meaning: something you ask, example: "I have a question."}
+  - {term: problem, meaning: something difficult, example: "We have a problem."}
+  - {term: help, meaning: to do something for someone, example: "Can you help me?"}
+  - {term: today, meaning: this day, example: "The task is today."}
+  - {term: tomorrow, meaning: the day after today, example: "The deadline is tomorrow."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 980
+    content:
+      questions:
+        - {prompt: "Which word means a time when people talk about work?", options: [meeting, message, task], answer: 0}
+        - {prompt: "Which word means a problem in code?", options: [bug, deadline, update], answer: 0}
+        - {prompt: "Which word means the last day for a task?", options: [deadline, task, meeting], answer: 0}
+        - {prompt: "Which word means new information?", options: [update, problem, message], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 980
+    content:
+      questions:
+        - {prompt: "We ___ a meeting at nine.", options: [have, has, having], answer: 0, explain: "We takes 'have'."}
+        - {prompt: "She ___ a bug.", options: [fix, fixes, fixing], answer: 1, explain: "She takes -es after fix."}
+        - {prompt: "He ___ a message to his team.", options: [send, sends, sending], answer: 1, explain: "He takes -s."}
+        - {prompt: "The project ___ ready.", options: [is, are, be], answer: 0, explain: "The project is singular, so 'is'."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 990
+    content:
+      questions:
+        - {prompt: "___ you have a question?", options: [Do, Does, Are], answer: 0, explain: "Questions with you use 'do'."}
+        - {prompt: "___ she fix the bug?", options: [Do, Does, Is], answer: 1, explain: "Questions with she use 'does'."}
+        - {prompt: "He ___ not send the message.", options: [do, does, is], answer: 1, explain: "Negatives with he use 'does not'."}
+        - {prompt: "The meeting ___ not start on time.", options: [do, does, is], answer: 1, explain: "Negatives with the meeting use 'does not'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 970
+    content:
+      script: "We have a meeting at nine. The task is ready. The deadline is Friday. I fix a bug today. My team sends an update."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "When is the meeting?", options: ["At nine", "At eight", "At ten"], answer: 0}
+        - {prompt: "When is the deadline?", options: ["Friday", "Today", "Tomorrow"], answer: 0}
+        - {prompt: "What does the person fix today?", options: ["A bug", "A message", "A task"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 990
+    content:
+      script: "Can you help me, please? Yes, what is the problem? The deadline is tomorrow. I have a question about the task. The update is ready."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "What does the first person ask?", options: ["For help", "For a meeting", "For an update"], answer: 0}
+        - {prompt: "When is the deadline?", options: ["Tomorrow", "Today", "Friday"], answer: 0}
+        - {prompt: "What is ready?", options: ["The update", "The task", "The bug"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 980
+    content:
+      passage: "Tom has a meeting at nine. He has a task for today. The deadline is tomorrow. He fixes a bug and sends an update to his team. His manager says: Good work."
+      questions:
+        - {prompt: "When is Tom's meeting?", options: ["At nine", "At eight", "At ten"], answer: 0}
+        - {prompt: "When is the deadline?", options: ["Tomorrow", "Today", "Friday"], answer: 0}
+        - {prompt: "What does his manager say?", options: ["Good work", "Goodbye", "Good night"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 1000
+    content:
+      prompt: "Write 4 sentences about your work day. Say when the meeting is, what your task is, and when the deadline is."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "We have a meeting at nine. My task is ready. The deadline is tomorrow. I send an update to my team."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 970
+    content:
+      mode: shadow
+      lines:
+        - "Can you help me, please?"
+        - "The deadline is tomorrow."
+        - "The update is ready."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 1000
+    content:
+      mode: answer
+      questions: ["When is the meeting?", "What is your task today?", "Can you help me?"]
+      expected_keywords: [meeting, task, help]

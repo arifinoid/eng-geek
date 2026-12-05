@@ -29,11 +29,15 @@ func TestLoadUnits(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadUnits: %v", err)
 	}
-	if len(units) != 1 {
-		t.Fatalf("got %d units, want 1", len(units))
+	if len(units) != 18 {
+		t.Fatalf("got %d units, want 18", len(units))
 	}
 
-	unit := units[0]
+	// LoadUnits orders by position; the greetings fixture is position 2.
+	unit := units[1]
+	if unit.Position != 2 {
+		t.Fatalf("unit[1] position = %d, want 2", unit.Position)
+	}
 	if unit.Level != "A1" {
 		t.Errorf("level = %q, want A1", unit.Level)
 	}

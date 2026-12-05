@@ -1,0 +1,112 @@
+unit:
+  level: A1
+  week: 9
+  position: 9
+  track: null
+  title: Past Simple (Regular)
+
+vocab:
+  - {term: yesterday, meaning: the day before today, example: "I played football yesterday."}
+  - {term: last, meaning: the one before this, example: "We watched a film last night."}
+  - {term: played, meaning: did a game or sport in the past, example: "He played tennis yesterday."}
+  - {term: watched, meaning: looked at a screen in the past, example: "She watched TV last night."}
+  - {term: cooked, meaning: made food in the past, example: "We cooked dinner yesterday."}
+  - {term: walked, meaning: went on foot in the past, example: "I walked to school."}
+  - {term: talked, meaning: spoke to someone in the past, example: "They talked for an hour."}
+  - {term: listened, meaning: paid attention to sound in the past, example: "He listened to music."}
+  - {term: cleaned, meaning: made a place tidy in the past, example: "She cleaned the kitchen."}
+  - {term: shopped, meaning: bought things in the past, example: "We shopped on Saturday."}
+  - {term: weekend, meaning: Saturday and Sunday, example: "I rest on the weekend."}
+  - {term: hobby, meaning: something you do for fun, example: "My hobby is reading."}
+  - {term: film, meaning: a story you watch on a screen, example: "We watched a film."}
+  - {term: game, meaning: a fun activity with rules, example: "He played a game."}
+
+activities:
+  - type: vocab
+    skill: reading
+    difficulty: 920
+    content:
+      questions:
+        - {prompt: "Which word means did a game in the past?", options: [played, plays, playing], answer: 0}
+        - {prompt: "Which word means looked at a screen in the past?", options: [watched, cooked, walked], answer: 0}
+        - {prompt: "Which word means Saturday and Sunday?", options: [weekend, hobby, film], answer: 0}
+        - {prompt: "Which word means something you do for fun?", options: [hobby, game, last], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 920
+    content:
+      questions:
+        - {prompt: "I ___ football yesterday.", options: [play, played, playing], answer: 1, explain: "Past simple regular verbs add -ed."}
+        - {prompt: "She ___ TV last night.", options: [watch, watched, watching], answer: 1, explain: "Past simple regular verbs add -ed."}
+        - {prompt: "They ___ to music yesterday.", options: [listen, listened, listening], answer: 1, explain: "Past simple regular verbs add -ed."}
+        - {prompt: "He ___ the kitchen last Sunday.", options: [clean, cleaned, cleaning], answer: 1, explain: "Past simple regular verbs add -ed."}
+
+  - type: quiz
+    skill: reading
+    difficulty: 930
+    content:
+      questions:
+        - {prompt: "___ you watch the film?", options: [Did, Does, Do], answer: 0, explain: "Past questions use 'did'."}
+        - {prompt: "She ___ not play tennis.", options: [did, does, do], answer: 0, explain: "Past negatives use 'did not'."}
+        - {prompt: "___ he cook dinner?", options: [Did, Does, Is], answer: 0, explain: "Past questions use 'did'."}
+        - {prompt: "They ___ not walk to school.", options: [did, does, are], answer: 0, explain: "Past negatives use 'did not'."}
+
+  - type: listening
+    skill: listening
+    difficulty: 910
+    content:
+      script: "Yesterday I played football with my friends. Then we watched a film. I cooked dinner at seven. I cleaned my room last Sunday."
+      audio: "tts:en-US:slow"
+      questions:
+        - {prompt: "What did he do yesterday?", options: ["Played football", "Watched a film", "Cooked dinner"], answer: 0}
+        - {prompt: "What did he do after football?", options: ["Watched a film", "Cooked dinner", "Cleaned his room"], answer: 0}
+        - {prompt: "What did he do last Sunday?", options: ["He cleaned his room", "He played football", "He shopped"], answer: 0}
+
+  - type: listening
+    skill: listening
+    difficulty: 930
+    content:
+      script: "Did you watch the game last night? Yes, I did. Did you enjoy it? Yes, I enjoyed it very much."
+      audio: "tts:en-GB:slow"
+      questions:
+        - {prompt: "Did the person watch the game?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "Did the person enjoy it?", options: ["Yes", "No"], answer: 0}
+        - {prompt: "When was the game?", options: ["Last night", "Last Sunday", "Yesterday"], answer: 0}
+
+  - type: quiz
+    skill: reading
+    difficulty: 920
+    content:
+      passage: "Last weekend was busy. On Saturday I shopped and cleaned the house. On Sunday I walked in the park and listened to music. I cooked a big dinner for my family."
+      questions:
+        - {prompt: "What did she do on Saturday?", options: ["Shopped and cleaned", "Walked in the park", "Listened to music"], answer: 0}
+        - {prompt: "Where did she walk?", options: ["In the park", "In the shop", "At home"], answer: 0}
+        - {prompt: "What did she do for her family?", options: ["Cooked a big dinner", "Watched a film", "Played a game"], answer: 0}
+
+  - type: writing
+    skill: writing
+    difficulty: 940
+    content:
+      prompt: "Write 4 sentences about your last weekend. Say what you did on Saturday and Sunday."
+      min_words: 20
+      rubric: [task, grammar, vocabulary, spelling]
+      model_answer: "On Saturday I shopped and cleaned the house. On Sunday I walked in the park. I listened to music. I cooked dinner for my family."
+
+  - type: speaking
+    skill: speaking
+    difficulty: 910
+    content:
+      mode: shadow
+      lines:
+        - "I played football yesterday."
+        - "She watched a film."
+        - "Did you cook dinner?"
+
+  - type: speaking
+    skill: speaking
+    difficulty: 940
+    content:
+      mode: answer
+      questions: ["What did you do yesterday?", "Did you watch a film last night?", "What did you cook last weekend?"]
+      expected_keywords: [played, watched, cooked]

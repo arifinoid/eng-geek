@@ -5,6 +5,7 @@ package attempt
 import (
 	"context"
 	"errors"
+	"fmt"
 	"math"
 	"os"
 	"testing"
@@ -233,10 +234,13 @@ func firstUnit(t *testing.T, ctx context.Context, queries *store.Queries, profil
 	if err != nil {
 		t.Fatalf("list units: %v", err)
 	}
-	if len(units) == 0 {
-		t.Skip("no units; run the seeder first")
+	for _, unit := range units {
+		if unit.Position == fixtureUnitPosition {
+			return unit
+		}
 	}
-	return units[0]
+	t.Skipf("no unit at position %d; run the seeder first", fixtureUnitPosition)
+	return store.Unit{}
 }
 
 func firstActivity(t *testing.T, ctx context.Context, queries *store.Queries, profileID int64, skill store.Skill) store.Activity {
@@ -259,16 +263,26 @@ func nextActivity(t *testing.T, ctx context.Context, queries *store.Queries, pro
 	return activity
 }
 
+// fixtureUnitPosition is the unit these tests record attempts against. It is
+// pinned so the suite does not silently depend on which content unit sorts
+// first.
+const fixtureUnitPosition = 2
+
 func findActivity(ctx context.Context, queries *store.Queries, profileID int64, skill store.Skill, afterID int64) (store.Activity, error) {
-	unit := store.Unit{}
 	units, err := queries.ListUnitsByProfile(ctx, profileID)
 	if err != nil {
 		return store.Activity{}, err
 	}
-	if len(units) == 0 {
-		return store.Activity{}, errors.New("no units")
+	unit := store.Unit{}
+	for _, candidate := range units {
+		if candidate.Position == fixtureUnitPosition {
+			unit = candidate
+			break
+		}
 	}
-	unit = units[0]
+	if unit.ID == 0 {
+		return store.Activity{}, fmt.Errorf("no unit at position %d", fixtureUnitPosition)
+	}
 
 	activities, err := queries.ListActivitiesByUnit(ctx, unit.ID)
 	if err != nil {

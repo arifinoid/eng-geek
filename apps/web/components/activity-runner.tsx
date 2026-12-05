@@ -96,6 +96,8 @@ function MultipleChoiceActivity({
   const startedAt = useRef(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [result, setResult] = useState<Attempt | null>(null);
+  const [showScript, setShowScript] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -153,7 +155,29 @@ function MultipleChoiceActivity({
         </p>
       ) : null}
 
-      {content.script ? (
+      {content.audio && content.audio.startsWith("/audio/") && !audioFailed ? (
+        <div className="flex flex-col gap-2">
+          <audio
+            controls
+            preload="none"
+            src={content.audio}
+            className="w-full"
+            onError={() => setAudioFailed(true)}
+          />
+          {content.script ? (
+            <button
+              type="button"
+              onClick={() => setShowScript((previous) => !previous)}
+              className="self-start text-sm text-zinc-500 transition-colors hover:text-foreground"
+            >
+              {showScript ? t("hideScript") : t("script")}
+            </button>
+          ) : null}
+          {showScript && content.script ? (
+            <p className="whitespace-pre-wrap text-sm text-zinc-500">{content.script}</p>
+          ) : null}
+        </div>
+      ) : content.script ? (
         <div className="flex flex-col gap-1">
           <h3 className="text-sm font-medium">{t("script")}</h3>
           <p className="whitespace-pre-wrap">{content.script}</p>

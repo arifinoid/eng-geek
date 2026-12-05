@@ -93,6 +93,7 @@
     "backToUnit": "Back to unit",
     "unsupported": "This activity type cannot be rendered yet.",
     "script": "Transcript",
+    "hideScript": "Hide transcript",
     "audioPending": "Audio is not generated yet. Read the transcript instead.",
     "check": "Check",
     "result": "Result",

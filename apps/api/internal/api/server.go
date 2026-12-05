@@ -21,6 +21,7 @@ import (
 	"github.com/arifinoid/eng-geek/apps/api/internal/progress"
 	"github.com/arifinoid/eng-geek/apps/api/internal/srs"
 	"github.com/arifinoid/eng-geek/apps/api/internal/store"
+	"github.com/arifinoid/eng-geek/apps/api/internal/tts"
 )
 
 // Server holds the dependencies shared by the API handlers.
@@ -246,7 +247,7 @@ func (s *Server) listUnitActivities(w http.ResponseWriter, r *http.Request) {
 
 	response := make([]activityResponse, 0, len(activities))
 	for _, activity := range activities {
-		response = append(response, newActivityResponse(activity))
+		response = append(response, s.newActivityResponse(activity))
 	}
 	writeJSON(w, http.StatusOK, response)
 }
@@ -268,7 +269,7 @@ func (s *Server) getActivity(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "internal", "could not get activity")
 		return
 	}
-	writeJSON(w, http.StatusOK, newActivityResponse(activity))
+	writeJSON(w, http.StatusOK, s.newActivityResponse(activity))
 }
 
 // activityResponse carries the activity content as raw JSON, exactly as it is
@@ -283,7 +284,15 @@ type activityResponse struct {
 	Content    json.RawMessage `json:"content"`
 }
 
-func newActivityResponse(activity store.Activity) activityResponse {
+// newActivityResponse maps a stored activity to its DTO. A "tts:" audio spec is
+// resolved to the public audio URL here, so rows written before TTS existed and
+// rows seeded from the spec both serve a playable URL.
+func (s *Server) newActivityResponse(activity store.Activity) activityResponse {
+	content, err := tts.ResolveAudio(activity.Content)
+	if err != nil {
+		s.logger.Warn("resolve audio", "activity", activity.ID, "err", err)
+		content = activity.Content
+	}
 	return activityResponse{
 		ID:         activity.ID,
 		UnitID:     activity.UnitID,
@@ -291,7 +300,7 @@ func newActivityResponse(activity store.Activity) activityResponse {
 		Skill:      string(activity.Skill),
 		Difficulty: activity.Difficulty,
 		Position:   activity.Position,
-		Content:    json.RawMessage(activity.Content),
+		Content:    json.RawMessage(content),
 	}
 }
 

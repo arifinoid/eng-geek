@@ -139,8 +139,9 @@ Untuk reading, isi `passage` dengan teks, lalu tanyakan isinya.
   ]
 }
 ```
-`audio` dibangkitkan dari `script` via TTS saat build dan disimpan sebagai file; field
-ini menyimpan voice + speed sampai itu selesai.
+`audio` adalah spec `"tts:<locale>:<speed>"` (locale + speed). API me-resolve spec ini
+menjadi URL `/audio/<hash>.mp3` saat activity disajikan; `cmd/tts` yang membangkitkan
+file-nya dari `script` (atau `lines` untuk speaking).
 
 **`writing`**
 ```json
@@ -185,8 +186,13 @@ Perilaku:
 7. Seeder juga memastikan household `My Household` + profil `Engineer` (ielts)
    dan `Nurse` (oet) ada, sebagai data awal development.
 
-TTS: `apps/api/cmd/tts` membangkitkan audio dari `script`/`lines`, cache by hash teks,
-simpan path di activity.
+TTS: `apps/api/cmd/tts` membangkitkan audio dari `script`/`lines` via OpenAI TTS,
+lalu menulis MP3 ke `apps/web/public/audio/` (env `OPENAI_API_KEY`, model
+`OPENAI_TTS_MODEL` opsional). Nama file = SHA-256(spec + teks), jadi cache dan
+deterministik; `tts.ResolveAudio` mengubah spec di content menjadi
+`/audio/<hash>.mp3` saat API menyajikan activity. Direktori audio di-gitignore dan
+dibangkitkan sebelum `build:web`/deploy (deploy menyusun static export dari working
+tree).
 
 ## Authoring prompt
 
@@ -223,6 +229,7 @@ Review tiap unit hasil generate: jawaban salah, phrasing tidak natural, kata di 
 ## Open decisions (content)
 
 - Tambah `reading` ke enum `activity_type`, atau tetap `quiz` + `passage`.
-- Provider TTS & voice (US vs UK; IELTS memakai banyak aksen, jadi campur mulai A2).
+- Aksen TTS: sementara US (alloy) default dan UK/AU (fable) untuk locale en-GB/AU;
+  campur lebih banyak aksen mulai A2 (belum).
 - Unlock unit berikutnya lebih awal kalau 80% unit saat ini selesai.
 - Review week shared: bersamaan atau jadwal masing-masing profil (saran: masing-masing).
